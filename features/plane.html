@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Your Business Is A Plane — Dashello Concepts</title>
+<meta name="description" content="Think of your business like an airplane. Leadership, cash flow, products, sales, marketing, and overhead — six gauges to fly far and fast.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--blue:#0584EC;--blue-dark:#0468BE;--navy:#0F172A;--off:#F4F8FF}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:#fff;color:#1a1a2e;overflow-x:hidden}
+.section-tag-dark{display:inline-block;background:rgba(5,132,236,0.15);border:1px solid rgba(5,132,236,0.35);color:#60B4F8;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:5px 12px;border-radius:6px;margin-bottom:16px}
+.section-tag{display:inline-block;background:#E6F1FB;color:#0468BE;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:5px 12px;border-radius:6px;margin-bottom:16px}
+.section-tag-white{display:inline-block;background:rgba(255,255,255,0.15);color:#fff;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:5px 12px;border-radius:6px;margin-bottom:16px}
+.btn-white{background:#fff;color:var(--blue);font-weight:700;font-size:14px;padding:13px 28px;border-radius:10px;text-decoration:none;display:inline-block;transition:transform 0.15s;margin-top:24px}
+.btn-white:hover{transform:translateY(-2px)}
+.btn-blue{background:var(--blue);color:#fff;font-weight:700;font-size:14px;padding:13px 28px;border-radius:10px;text-decoration:none;display:inline-block;transition:transform 0.15s;margin-top:24px}
+.btn-blue:hover{transform:translateY(-2px)}
+.btn-center{text-align:center;margin-top:8px}
+nav{background:transparent;padding:0 5%;height:112px;display:flex;align-items:center;justify-content:space-between;position:absolute;top:0;left:0;right:0;z-index:100}
+.nav-logo-wrap{display:flex;flex-direction:column;gap:2px}
+.nav-logo-wrap img{height:96px;width:auto}
+.nav-right{display:flex;align-items:center;gap:16px}
+.nav-link{font-size:13px;color:rgba(255,255,255,0.8);text-decoration:none;font-weight:600;transition:color 0.15s}
+.nav-link:hover{color:#fff}
+.nav-cta{background:#fff;color:var(--blue);font-weight:700;font-size:14px;padding:10px 22px;border-radius:8px;text-decoration:none;transition:transform 0.15s}
+.nav-cta:hover{transform:scale(1.03)}
+.nav-hamburger{display:none;background:none;border:none;color:#fff;font-size:24px;cursor:pointer;padding:4px;line-height:1}
+.mobile-menu{display:none;position:fixed;top:112px;left:0;right:0;background:var(--navy);padding:20px;z-index:99;flex-direction:column;gap:0}
+.mobile-menu.open{display:flex}
+.mobile-menu a{font-size:15px;color:#fff;text-decoration:none;font-weight:600;padding:10px 0;border-bottom:1px solid rgba(255,255,255,0.1)}
+.mobile-menu a:last-child{border-bottom:none}
+.hero{background:var(--blue);padding:120px 5% 60px;overflow:hidden;position:relative;text-align:center}
+.hero-inner{max-width:720px;margin:0 auto;position:relative;z-index:1}
+.hero h1{font-size:clamp(36px,5vw,56px);font-weight:800;color:#fff;line-height:1.12;margin-bottom:16px;letter-spacing:-1px}
+.hero p{font-size:15px;color:rgba(255,255,255,0.78);line-height:1.7;max-width:560px;margin:0 auto}
+.content-section{padding:60px 5% 80px}
+.content-inner{max-width:780px;margin:0 auto}
+.content-section h2{font-size:clamp(22px,3vw,32px);font-weight:800;color:#1a1a2e;margin-bottom:16px;letter-spacing:-0.5px}
+.content-section h3{font-size:17px;font-weight:700;color:#1a1a2e;margin-bottom:8px;margin-top:32px}
+.content-section p{font-size:14px;color:#555;line-height:1.75;margin-bottom:16px}
+.gauge-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:32px 0}
+.gauge-card{background:#F9FAFB;border:1px solid #E5E7EB;border-radius:14px;padding:20px}
+.gauge-icon{width:36px;height:36px;background:rgba(5,132,236,0.1);border-radius:8px;display:flex;align-items:center;justify-content:center;margin-bottom:10px}
+.gauge-icon i{font-size:16px;color:#0584EC}
+.gauge-card h4{font-size:14px;font-weight:700;color:#1a1a2e;margin-bottom:4px}
+.gauge-card p{font-size:12px;color:#666;line-height:1.6;margin-bottom:0}
+.cta-section{background:var(--blue);padding:80px 5%;text-align:center}
+.cta-inner{max-width:600px;margin:0 auto}
+.cta-section h2{font-size:clamp(28px,4vw,44px);font-weight:800;color:#fff;line-height:1.15;margin-bottom:12px;letter-spacing:-0.5px}
+.cta-section p{font-size:15px;color:rgba(255,255,255,0.8);margin-bottom:28px}
+.cta-btn{background:#fff;color:var(--blue);font-weight:700;font-size:14px;padding:14px 32px;border-radius:10px;text-decoration:none;display:inline-block;transition:transform 0.15s}
+.cta-btn:hover{transform:translateY(-2px)}
+footer{background:#000;padding:48px 5%}
+.footer-inner{max-width:1080px;margin:0 auto;display:grid;grid-template-columns:1fr auto auto;gap:40px;align-items:start}
+.footer-logo-wrap img{height:96px;width:auto;display:block;margin-bottom:6px}
+.footer-copy{font-size:12px;color:#555;margin-top:4px}
+.footer-links h4{font-size:14px;font-weight:700;color:#fff;margin-bottom:16px}
+.footer-links ul{list-style:none;display:flex;flex-direction:column;gap:10px}
+.footer-links li a{font-size:13px;color:#aaa;text-decoration:none;transition:color 0.15s;font-weight:600}
+.footer-links li a:hover{color:#fff}
+.back-link{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:#0584EC;font-weight:600;text-decoration:none;margin-bottom:24px}
+.back-link:hover{text-decoration:underline}
+@media(max-width:768px){
+  nav{padding:0 20px}
+  .nav-right{display:none}
+  .nav-hamburger{display:block}
+  .hero{padding:100px 20px 60px}
+  .content-section{padding:40px 20px 60px}
+  .gauge-grid{grid-template-columns:1fr}
+  .footer-inner{grid-template-columns:1fr}
+  .cta-section{padding:60px 20px}
+}
+</style>
+</head>
+<body>
+
+<nav>
+<a href="../index.html" style="text-decoration:none">
+  <div class="nav-logo-wrap">
+    <img src="../images/Beta Dark.png" alt="Dashello" style="height:96px;width:auto;display:block">
+  </div>
+</a>
+<div class="nav-right">
+  <a href="../pricing/index.html" class="nav-link">Pricing</a>
+  <a href="https://app.dashello.co" class="nav-link">Log in</a>
+  <a href="../pricing/index.html" class="nav-cta">Try For Free</a>
+</div>
+<button class="nav-hamburger" onclick="document.getElementById('mobileMenu').classList.toggle('open')" aria-label="Menu">
+  <i class="ti ti-menu-2"></i>
+</button>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="../pricing/index.html">Pricing</a>
+  <a href="https://app.dashello.co">Log in</a>
+  <a href="../pricing/index.html">Try For Free</a>
+</div>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div class="section-tag-white">Core Concept</div>
+    <h1>Your Business Is A Plane</h1>
+    <p>Think of your business like an airplane. You are the pilot. Dashello is your instrument panel. It shows you every gauge so you can fly far and fast.</p>
+  </div>
+</section>
+
+<section class="content-section">
+  <div class="content-inner">
+    <a href="index.html" class="back-link"><i class="ti ti-arrow-left"></i> Back to Features</a>
+
+    <p>Most business owners fly blind. They have numbers scattered everywhere — sales in one app, money in another, jobs in a third. They make decisions based on gut feel because they cannot see the full picture.</p>
+    <p>Dashello changes that. We built a dashboard that shows you every gauge of your business at a glance. Just like a pilot in a cockpit.</p>
+
+    <h2>The Six Gauges</h2>
+    <p>Your business has six key areas. When you can see all six at once, you make better moves. Here is how they map to an airplane:</p>
+
+    <div class="gauge-grid">
+      <div class="gauge-card">
+        <div class="gauge-icon"><i class="ti ti-steering-wheel"></i></div>
+        <h4>Leadership = Cockpit</h4>
+        <p>This is where direction is set. You chart the course, make the calls, and keep your team aligned. Without a steady hand in the cockpit, the plane has no destination.</p>
+      </div>
+      <div class="gauge-card">
+        <div class="gauge-icon"><i class="ti ti-gas-station"></i></div>
+        <h4>Cash Flow = Fuel</h4>
+        <p>Without fuel, you are not going anywhere. You need to know your level at all times — money coming in, going out, and whether you have enough to reach your destination.</p>
+      </div>
+      <div class="gauge-card">
+        <div class="gauge-icon"><i class="ti ti-arrows-maximize"></i></div>
+        <h4>Products = Wings</h4>
+        <p>Your products lift your business off the ground. Track which ones are flying and which ones need work.</p>
+      </div>
+      <div class="gauge-card">
+        <div class="gauge-icon"><i class="ti ti-trending-up"></i></div>
+        <h4>Sales = Left Engine</h4>
+        <p>Your sales engine generates thrust. See which channels are performing and where momentum is coming from.</p>
+      </div>
+      <div class="gauge-card">
+        <div class="gauge-icon"><i class="ti ti-speakerphone"></i></div>
+        <h4>Marketing = Right Engine</h4>
+        <p>Your marketing engine builds awareness and keeps the pipeline full. Both engines need to fire together or you fly in circles.</p>
+      </div>
+      <div class="gauge-card">
+        <div class="gauge-icon"><i class="ti ti-box"></i></div>
+        <h4>Overhead = Body</h4>
+        <p>Your team, tools, and costs are the body of the plane. Keep it lean and you stay agile. Let it get heavy and you will struggle to get off the ground.</p>
+      </div>
+    </div>
+
+    <h2>Why This Matters</h2>
+    <p>When a pilot takes off, they do not guess. They look at every gauge. Altitude. Speed. Fuel. Direction. They know instantly if something is off.</p>
+    <p>Your business should work the same way. Dashello gives you that cockpit view. Every gauge, one glance, one dashboard. So you can fly your business far and fast.</p>
+
+    <div class="btn-center">
+      <a href="../pricing/index.html" class="btn-blue">Try For Free</a>
+    </div>
+  </div>
+</section>
+
+<section class="cta-section">
+  <div class="cta-inner">
+    <h2>Ready to see your gauges?</h2>
+    <p>Try Dashello free and get your instrument panel set up in minutes.</p>
+    <a href="../pricing/index.html" class="cta-btn">Try For Free</a>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div>
+      <a href="../index.html" style="text-decoration:none">
+        <div class="footer-logo-wrap">
+          <img src="../images/Beta Dark.png" alt="Dashello" style="height:96px;width:auto;display:block;margin-bottom:6px">
+        </div>
+      </a>
+      <div class="footer-copy" id="footer-copy"></div>
+    </div>
+    <div class="footer-links">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="../about.html">About</a></li>
+        <li><a href="../blog/index.html">Blog</a></li>
+        <li><a href="../contact.html">Contact</a></li>
+        <li><a href="../jobs.html">Jobs</a></li>
+        <li><a href="../pricing/index.html">Pricing</a></li>
+        <li><a href="index.html">Features</a></li>
+        <li><a href="../roi/index.html">ROI Calculator</a></li>
+        <li><a href="https://app.dashello.co/templates">Templates</a></li>
+        <li><a href="https://app.dashello.co/dev">Documentation</a></li>
+        <li><a href="../privacy.html">Privacy &amp; Security</a></li>
+      </ul>
+    </div>
+    <div class="footer-links">
+      <h4>Integrations</h4>
+      <ul>
+        <li><a href="../blog/google-sheets-integration/">Google Sheets</a></li>
+        <li><a href="../blog/jobtread-integration/">JobTread</a></li>
+        <li><a href="../blog/make-integration/">Make</a></li>
+        <li><a href="../blog/quickbooks-integration/">QuickBooks</a></li>
+        <li><a href="../blog/stripe-integration/">Stripe</a></li>
+        <li><a href="../blog/zapier-integration/">Zapier</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+<script>
+document.getElementById('footer-copy').textContent = '\u00A9' + new Date().getFullYear() + ' Trinitatis Licensing Inc. All Rights Reserved.';
+</script>
+
+</body>
+</html>
