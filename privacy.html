@@ -27,11 +27,11 @@ window.addEventListener('DOMContentLoaded', function() {
 body{font-family:'Plus Jakarta Sans',sans-serif;background:#fff;color:#1a1a2e;overflow-x:hidden}
 
 /* ---- SHARED UTILITIES ---- */
-.section-tag{display:inline-block;background:#E6F1FB;color:#0468BE;font-size:15px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:5px 12px;border-radius:6px;margin-bottom:16px}
-.section-tag-white{display:inline-block;background:rgba(255,255,255,0.15);color:#fff;font-size:15px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:5px 12px;border-radius:6px;margin-bottom:16px}
+.section-tag{display:inline-block;background:#E6F1FB;color:#0468BE;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:5px 12px;border-radius:6px;margin-bottom:16px}
+.section-tag-white{display:inline-block;background:rgba(255,255,255,0.15);color:#fff;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:5px 12px;border-radius:6px;margin-bottom:16px}
 .section-title{font-size:clamp(26px,3.5vw,40px);font-weight:800;color:#1a1a2e;line-height:1.2;margin-bottom:12px;letter-spacing:-0.5px}
 .section-title-white{font-size:clamp(26px,3.5vw,40px);font-weight:800;color:#fff;line-height:1.2;margin-bottom:12px;letter-spacing:-0.5px}
-.section-sub{font-size:20px;color:#555;line-height:1.75;margin-bottom:32px;max-width:620px}
+.section-sub{font-size:15px;color:#555;line-height:1.75;margin-bottom:32px;max-width:620px}
 .section-sub-white{font-size:15px;color:rgba(255,255,255,0.8);line-height:1.75;margin-bottom:32px;max-width:600px}
 
 /* ---- BUTTONS ---- */
@@ -42,7 +42,7 @@ body{font-family:'Plus Jakarta Sans',sans-serif;background:#fff;color:#1a1a2e;ov
 .btn-center{text-align:center;margin-top:8px}
 
 /* ---- BADGE ---- */
-.badge{display:inline-flex;align-items:center;gap:5px;background:rgba(255,255,255,0.15);border:1px solid rgba(255,255,255,0.25);border-radius:999px;padding:5px 12px;font-size:15px;color:#fff;font-weight:600}
+.badge{display:inline-flex;align-items:center;gap:5px;background:rgba(255,255,255,0.15);border:1px solid rgba(255,255,255,0.25);border-radius:999px;padding:5px 12px;font-size:11px;color:#fff;font-weight:600}
 
 /* ============================================================
    NAV
@@ -54,14 +54,14 @@ nav{background:transparent;height:112px;display:flex;align-items:center;justify-
 .nav-cta{background:#fff;color:var(--blue);font-weight:700;font-size:15px;padding:10px 22px;border-radius:8px;text-decoration:none;transition:transform 0.15s}
 .nav-cta:hover{transform:scale(1.03)}
 .nav-right{display:flex;align-items:center;gap:16px}
-.nav-link{font-size:18px;color:rgba(255,255,255,0.8);text-decoration:none;font-weight:600;transition:color 0.15s}
+.nav-link{font-size:13px;color:rgba(255,255,255,0.8);text-decoration:none;font-weight:600;transition:color 0.15s}
 .nav-link:hover{color:#fff}
 .nav-hamburger{display:none;background:none;border:none;color:#fff;font-size:24px;cursor:pointer;padding:4px;line-height:1}
-.mobile-menu{display:none;position:fixed;top:112px;left:0;right:0;background:var(--navy);padding:20px;z-index:99;flex-direction:column;gap:0;max-height:calc(100vh - 112px);overflow-y:auto}
+.mobile-menu{display:none;position:fixed;top:112px;left:0;right:0;background:var(--navy);padding:20px;z-index:99;flex-direction:column;gap:0}
 .mobile-menu.open{display:flex}
 .mobile-menu a{font-size:15px;color:#fff;text-decoration:none;font-weight:600;padding:10px 0;border-bottom:1px solid rgba(255,255,255,0.1)}
 .mobile-menu a:last-child{border-bottom:none}
-.mobile-menu .mobile-cta{display:block;background:#fff;color:var(--blue);font-weight:700;font-size:22px;padding:16px 24px;border-radius:14px;text-decoration:none;text-align:center;margin-top:12px;border-bottom:none}
+.mobile-menu .mobile-cta{display:inline-block;background:#fff;color:var(--blue);font-weight:700;font-size:22px;padding:24px 56px;border-radius:16px;text-decoration:none;text-align:center;margin-top:8px;border-bottom:none}
 
 /* ============================================================
    HERO
@@ -70,9 +70,9 @@ nav{background:transparent;height:112px;display:flex;align-items:center;justify-
 .hero::before{content:'';position:absolute;top:-60px;right:-80px;width:500px;height:500px;background:rgba(255,255,255,0.04);border-radius:50%;pointer-events:none}
 .hero-inner{max-width:820px;margin:0 auto;text-align:center}
 .hero h1{font-size:clamp(36px,5vw,56px);font-weight:800;color:#fff;line-height:1.12;margin-bottom:16px;letter-spacing:-1px}
-.hero p{font-size:20px;color:rgba(255,255,255,0.78);line-height:1.7;margin-bottom:8px;max-width:600px;margin-left:auto;margin-right:auto}
+.hero p{font-size:15px;color:rgba(255,255,255,0.78);line-height:1.7;margin-bottom:8px;max-width:600px;margin-left:auto;margin-right:auto}
 .hero-badges{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:20px}
-.hero-meta{font-size:18px;color:rgba(255,255,255,0.55);margin-top:28px}
+.hero-meta{font-size:13px;color:rgba(255,255,255,0.55);margin-top:28px}
 
 /* ============================================================
    TOC
@@ -81,7 +81,7 @@ nav{background:transparent;height:112px;display:flex;align-items:center;justify-
 .toc-inner{max-width:820px;margin:0 auto}
 .toc-inner h2{font-size:16px;font-weight:700;margin-bottom:16px;color:#1a1a2e}
 .toc-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
-.toc-grid a{font-size:18px;color:var(--blue);text-decoration:none;font-weight:600;padding:4px 0;transition:color 0.15s}
+.toc-grid a{font-size:13px;color:var(--blue);text-decoration:none;font-weight:600;padding:4px 0;transition:color 0.15s}
 .toc-grid a:hover{color:var(--blue-dark);text-decoration:underline}
 
 /* ============================================================
@@ -107,10 +107,10 @@ footer{background:#000;padding:48px 5%}
 .footer-inner{max-width:1080px;margin:0 auto;display:grid;grid-template-columns:1fr auto auto auto;gap:40px;align-items:start}
 .footer-logo-wrap img{height:128px;width:auto;display:block;margin-bottom:6px}
 .footer-tagline{color:#fff;font-size:10.5px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;margin-top:3px;line-height:1;padding-left:1px;margin-bottom:8px}
-.footer-copy{font-size:16px;color:#555;margin-top:4px}
+.footer-copy{font-size:12px;color:#555;margin-top:4px}
 .footer-links h4{font-size:14px;font-weight:700;color:#fff;margin-bottom:16px}
 .footer-links ul{list-style:none;display:flex;flex-direction:column;gap:10px}
-.footer-links li a{font-size:18px;color:#aaa;text-decoration:none;transition:color 0.15s;font-weight:600}
+.footer-links li a{font-size:13px;color:#aaa;text-decoration:none;transition:color 0.15s;font-weight:600}
 .footer-links li a:hover{color:#fff}
 
 /* ============================================================
@@ -268,7 +268,7 @@ footer{background:#000;padding:48px 5%}
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:20px 0">
         <div style="background:rgba(5,132,236,0.06);border:1px solid rgba(5,132,236,0.2);border-radius:12px;padding:20px">
           <h3 style="font-size:14px;font-weight:700;color:#0468BE;margin-bottom:8px"><i class="ti ti-shield-check" style="font-size:16px;vertical-align:-2px;margin-right:6px" aria-hidden="true"></i> Using Dashello's private AI keys</h3>
-          <ul style="font-size:18px;color:#444;line-height:1.7">
+          <ul style="font-size:13px;color:#444;line-height:1.7">
             <li>Dashello manages the API relationship with providers</li>
             <li>Quality monitoring, rate limiting, and error handling included</li>
             <li>Requests are logged for compliance and support</li>
@@ -278,7 +278,7 @@ footer{background:#000;padding:48px 5%}
         </div>
         <div style="background:rgba(5,132,236,0.06);border:1px solid rgba(5,132,236,0.2);border-radius:12px;padding:20px">
           <h3 style="font-size:14px;font-weight:700;color:#0468BE;margin-bottom:8px"><i class="ti ti-key" style="font-size:16px;vertical-align:-2px;margin-right:6px" aria-hidden="true"></i> Using your own AI API key</h3>
-          <ul style="font-size:18px;color:#444;line-height:1.7">
+          <ul style="font-size:13px;color:#444;line-height:1.7">
             <li>Direct privacy relationship between you and the AI provider</li>
             <li>Requests bypass Dashello's optimization and monitoring</li>
             <li>You control rate limits, billing, and usage thresholds</li>
