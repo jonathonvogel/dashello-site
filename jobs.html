@@ -23,15 +23,14 @@ window.addEventListener('DOMContentLoaded', function() {
 
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-html{overflow-x:hidden}
 :root{--blue:#0584EC;--blue-dark:#0468BE;--navy:#0F172A;--off:#F4F8FF}
 body{font-family:'Plus Jakarta Sans',sans-serif;background:#fff;color:#1a1a2e;overflow-x:hidden}
 
 /* ---- SHARED UTILITIES ---- */
-.section-tag{display:inline-block;background:#E6F1FB;color:#0468BE;font-size:20px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:5px 12px;border-radius:6px;margin-bottom:16px}
-.section-tag-white{display:inline-block;background:rgba(255,255,255,0.15);color:#fff;font-size:20px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:5px 12px;border-radius:6px;margin-bottom:16px}
-.section-title{font-size:clamp(30px,4vw,48px);font-weight:800;color:#1a1a2e;line-height:1.2;margin-bottom:12px;letter-spacing:-0.5px}
-.section-title-white{font-size:clamp(30px,4vw,48px);font-weight:800;color:#fff;line-height:1.2;margin-bottom:12px;letter-spacing:-0.5px}
+.section-tag{display:inline-block;background:#E6F1FB;color:#0468BE;font-size:15px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:5px 12px;border-radius:6px;margin-bottom:16px}
+.section-tag-white{display:inline-block;background:rgba(255,255,255,0.15);color:#fff;font-size:15px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:5px 12px;border-radius:6px;margin-bottom:16px}
+.section-title{font-size:clamp(26px,3.5vw,40px);font-weight:800;color:#1a1a2e;line-height:1.2;margin-bottom:12px;letter-spacing:-0.5px}
+.section-title-white{font-size:clamp(26px,3.5vw,40px);font-weight:800;color:#fff;line-height:1.2;margin-bottom:12px;letter-spacing:-0.5px}
 .section-sub{font-size:20px;color:#555;line-height:1.75;margin-bottom:32px;max-width:620px}
 
 /* ---- IMAGE ---- */
@@ -51,7 +50,7 @@ nav{background:transparent;height:112px;display:flex;align-items:center;justify-
 .nav-inner{max-width:1080px;width:100%;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:0 20px}
 .nav-logo-wrap{display:flex;flex-direction:column;gap:2px}
 .nav-logo-wrap img{height:128px;width:auto}
-.nav-cta{background:#fff;color:var(--blue);font-weight:700;font-size:20px;padding:10px 22px;border-radius:8px;text-decoration:none;transition:transform 0.15s}
+.nav-cta{background:#fff;color:var(--blue);font-weight:700;font-size:15px;padding:10px 22px;border-radius:8px;text-decoration:none;transition:transform 0.15s}
 .nav-cta:hover{transform:scale(1.03)}
 .nav-right{display:flex;align-items:center;gap:16px}
 .nav-link{font-size:18px;color:rgba(255,255,255,0.8);text-decoration:none;font-weight:600;transition:color 0.15s}
@@ -59,7 +58,7 @@ nav{background:transparent;height:112px;display:flex;align-items:center;justify-
 .nav-hamburger{display:none;background:none;border:none;color:#fff;font-size:24px;cursor:pointer;padding:4px;line-height:1}
 .mobile-menu{display:none;position:fixed;top:112px;left:0;right:0;background:var(--navy);padding:20px;z-index:99;flex-direction:column;gap:0;max-height:calc(100vh - 112px);overflow-y:auto}
 .mobile-menu.open{display:flex}
-.mobile-menu a{font-size:20px;color:#fff;text-decoration:none;font-weight:600;padding:10px 0;border-bottom:1px solid rgba(255,255,255,0.1)}
+.mobile-menu a{font-size:15px;color:#fff;text-decoration:none;font-weight:600;padding:10px 0;border-bottom:1px solid rgba(255,255,255,0.1)}
 .mobile-menu a:last-child{border-bottom:none}
 .mobile-menu .mobile-cta{display:block;background:#fff;color:var(--blue);font-weight:700;font-size:22px;padding:16px 24px;border-radius:14px;text-decoration:none;text-align:center;margin-top:12px;border-bottom:none}
 
@@ -93,8 +92,8 @@ nav{background:transparent;height:112px;display:flex;align-items:center;justify-
 .habits-inner{max-width:1080px;margin:0 auto}
 .habits-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:40px}
 .habit-card{background:#fff;border-radius:16px;padding:28px 24px;border:1px solid rgba(5,132,236,0.1)}
-.habit-num{font-size:20px;font-weight:800;color:#0584EC;letter-spacing:1px;text-transform:uppercase;margin-bottom:8px}
-.habit-card h3{font-size:22px;font-weight:700;color:#1a1a2e;margin-bottom:8px}
+.habit-num{font-size:15px;font-weight:800;color:#0584EC;letter-spacing:1px;text-transform:uppercase;margin-bottom:8px}
+.habit-card h3{font-size:16px;font-weight:700;color:#1a1a2e;margin-bottom:8px}
 .habit-card p{font-size:18px;color:#666;line-height:1.65}
 
 /* ============================================================
@@ -104,24 +103,24 @@ nav{background:transparent;height:112px;display:flex;align-items:center;justify-
 .mission-inner{max-width:1080px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
 .mission-img img{width:100%;border-radius:20px;display:block;filter:brightness(0.88) contrast(1.15)}
 .mission-text h2{font-size:clamp(24px,3.5vw,38px);font-weight:800;color:#fff;line-height:1.2;margin-bottom:16px;letter-spacing:-0.5px}
-.mission-text p{font-size:20px;color:rgba(255,255,255,0.82);line-height:1.75;margin-bottom:16px}
+.mission-text p{font-size:15px;color:rgba(255,255,255,0.82);line-height:1.75;margin-bottom:16px}
 
 /* ============================================================
    OPENINGS
    ============================================================ */
 .openings{background:#fff;padding:80px 5%}
 .openings-inner{max-width:1080px;margin:0 auto}
-.openings h2{font-size:clamp(30px,4vw,48px);font-weight:800;color:#1a1a2e;line-height:1.2;margin-bottom:12px;letter-spacing:-0.5px}
+.openings h2{font-size:clamp(26px,3.5vw,40px);font-weight:800;color:#1a1a2e;line-height:1.2;margin-bottom:12px;letter-spacing:-0.5px}
 .openings-header{font-size:20px;color:#555;line-height:1.75;margin-bottom:40px;max-width:640px}
 .openings-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-bottom:40px}
 .opening-cat{background:var(--off);border-radius:16px;padding:28px 24px;border:1px solid rgba(5,132,236,0.1)}
-.opening-cat h3{font-size:22px;font-weight:800;color:var(--blue);margin-bottom:16px;display:flex;align-items:center;gap:8px}
+.opening-cat h3{font-size:16px;font-weight:800;color:var(--blue);margin-bottom:16px;display:flex;align-items:center;gap:8px}
 .opening-cat h3 i{font-size:18px}
 .opening-cat ul{list-style:none;display:flex;flex-direction:column;gap:8px}
-.opening-cat li{font-size:20px;color:#444;font-weight:600;display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid rgba(5,132,236,0.06)}
+.opening-cat li{font-size:14px;color:#444;font-weight:600;display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid rgba(5,132,236,0.06)}
 .opening-cat li:last-child{border-bottom:none}
-.opening-cat li i{font-size:22px;color:var(--blue)}
-.oc-empty{font-size:20px;color:#aaa;font-weight:500;font-style:italic}
+.opening-cat li i{font-size:16px;color:var(--blue)}
+.oc-empty{font-size:14px;color:#aaa;font-weight:500;font-style:italic}
 .openings-cta{text-align:center;background:var(--off);border-radius:20px;padding:40px;border:1px solid rgba(5,132,236,0.1)}
 .openings-cta h3{font-size:clamp(18px,2.5vw,24px);font-weight:800;color:#1a1a2e;margin-bottom:8px}
 .openings-cta p{font-size:18px;color:#666;margin-bottom:8px}
@@ -133,8 +132,8 @@ footer{background:#000;padding:48px 5%}
 .footer-inner{max-width:1080px;margin:0 auto;display:grid;grid-template-columns:1fr auto auto auto;gap:40px;align-items:start}
 .footer-logo-wrap img{height:128px;width:auto;display:block;margin-bottom:6px}
 .footer-tagline{color:#fff;font-size:10.5px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;margin-top:3px;line-height:1;padding-left:1px;margin-bottom:8px}
-.footer-copy{font-size:22px;color:#555;margin-top:4px}
-.footer-links h4{font-size:20px;font-weight:700;color:#fff;margin-bottom:16px}
+.footer-copy{font-size:16px;color:#555;margin-top:4px}
+.footer-links h4{font-size:14px;font-weight:700;color:#fff;margin-bottom:16px}
 .footer-links ul{list-style:none;display:flex;flex-direction:column;gap:10px}
 .footer-links li a{font-size:18px;color:#aaa;text-decoration:none;transition:color 0.15s;font-weight:600}
 .footer-links li a:hover{color:#fff}
@@ -146,8 +145,6 @@ footer{background:#000;padding:48px 5%}
   .nav-inner{padding:0 16px}
   .nav-right{display:none}
   .nav-hamburger{display:block}
-  .nav-logo-wrap img{height:96px}
-  .nav-hamburger{font-size:32px;padding:8px}
   .mission-inner{grid-template-columns:1fr}
   .hero{padding:100px 20px 60px}
   .values,.habits,.mission,.openings{padding-left:20px;padding-right:20px}
