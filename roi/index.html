@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ROI Calculator — Dashello</title>
+<meta name="description" content="See how much your construction business can save with Dashello. Calculate your ROI, time savings, and payback period in seconds.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--blue:#0584EC;--blue-dark:#0468BE;--navy:#0F172A;--off:#F4F8FF}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:#fff;color:#1a1a2e;overflow-x:hidden}
+
+/* ---- SHARED UTILITIES ---- */
+.section-tag{display:inline-block;background:#E6F1FB;color:#0468BE;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:5px 12px;border-radius:6px;margin-bottom:16px}
+.section-tag-white{display:inline-block;background:rgba(255,255,255,0.15);color:#fff;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:5px 12px;border-radius:6px;margin-bottom:16px}
+.section-title{font-size:clamp(26px,3.5vw,36px);font-weight:800;color:#1a1a2e;margin-bottom:8px;letter-spacing:-0.5px}
+.section-sub{font-size:15px;color:#555;margin-bottom:40px}
+
+/* ---- NAV ---- */
+nav{background:transparent;padding:0 5%;height:112px;display:flex;align-items:center;justify-content:space-between;position:absolute;top:0;left:0;right:0;z-index:100}
+.nav-logo-wrap{display:flex;flex-direction:column;gap:2px}
+.nav-logo-wrap img{height:96px;width:auto}
+.nav-right{display:flex;align-items:center;gap:16px}
+.nav-link{font-size:13px;color:rgba(255,255,255,0.8);text-decoration:none;font-weight:600;transition:color 0.15s}
+.nav-link:hover{color:#fff}
+.nav-cta{background:#fff;color:var(--blue);font-weight:700;font-size:14px;padding:10px 22px;border-radius:8px;text-decoration:none;transition:transform 0.15s}
+.nav-cta:hover{transform:scale(1.03)}
+.nav-hamburger{display:none;background:none;border:none;color:#fff;font-size:24px;cursor:pointer;padding:4px;line-height:1}
+.mobile-menu{display:none;position:fixed;top:112px;left:0;right:0;background:var(--navy);padding:20px;z-index:99;flex-direction:column;gap:0}
+.mobile-menu.open{display:flex}
+.mobile-menu a{font-size:15px;color:#fff;text-decoration:none;font-weight:600;padding:10px 0;border-bottom:1px solid rgba(255,255,255,0.1)}
+.mobile-menu a:last-child{border-bottom:none}
+
+/* ---- HERO ---- */
+.hero{background:var(--blue);padding:120px 5% 80px;overflow:hidden;position:relative;text-align:center}
+.hero::before{content:'';position:absolute;top:-60px;right:-80px;width:500px;height:500px;background:rgba(255,255,255,0.04);border-radius:50%;pointer-events:none}
+.hero-inner{max-width:720px;margin:0 auto;position:relative;z-index:1}
+.hero h1{font-size:clamp(36px,5vw,56px);font-weight:800;color:#fff;line-height:1.12;margin-bottom:16px;letter-spacing:-1px}
+.hero p{font-size:15px;color:rgba(255,255,255,0.78);line-height:1.7;margin-bottom:0;max-width:560px;margin-left:auto;margin-right:auto}
+
+/* ---- CALCULATOR ---- */
+.calc-section{padding:60px 5% 80px;background:var(--off)}
+.calc-inner{max-width:1080px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+.calc-form{background:#fff;border-radius:20px;padding:32px;border:1px solid rgba(5,132,236,0.1);box-shadow:0 4px 24px rgba(5,132,236,0.06)}
+.calc-form h3{font-size:18px;font-weight:800;color:#1a1a2e;margin-bottom:24px}
+.calc-field{margin-bottom:20px}
+.calc-field label{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:700;color:#1a1a2e;margin-bottom:6px}
+.calc-field label span{font-weight:400;color:#888;font-size:12px}
+.calc-input{width:100%;padding:10px 14px;border:1.5px solid #E5E7EB;border-radius:10px;font-size:14px;font-family:inherit;font-weight:600;color:#1a1a2e;transition:border-color 0.15s;outline:none;background:#F9FAFB}
+.calc-input:focus{border-color:var(--blue);background:#fff}
+.calc-input[type="range"]{-webkit-appearance:none;appearance:none;width:100%;height:6px;background:#E5E7EB;border-radius:3px;outline:none;margin-top:6px;padding:0;border:none}
+.calc-input[type="range"]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:18px;height:18px;background:var(--blue);border-radius:50%;cursor:pointer;border:2px solid #fff;box-shadow:0 2px 6px rgba(5,132,236,0.3)}
+.calc-input[type="range"]::-moz-range-thumb{width:18px;height:18px;background:var(--blue);border-radius:50%;cursor:pointer;border:2px solid #fff;box-shadow:0 2px 6px rgba(5,132,236,0.3)}
+.range-row{display:flex;align-items:center;gap:12px}
+.range-row input[type="range"]{flex:1}
+.range-val{font-size:14px;font-weight:700;color:var(--blue);min-width:50px;text-align:right}
+.calc-input-half{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+
+/* ---- Plan Selector ---- */
+.plan-selector{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:4px}
+.plan-option{position:relative}
+.plan-option input{position:absolute;opacity:0;width:0;height:0}
+.plan-option label{display:block;text-align:center;padding:12px 8px;border:1.5px solid #E5E7EB;border-radius:10px;cursor:pointer;transition:all 0.15s;background:#F9FAFB}
+.plan-option input:checked+label{border-color:var(--blue);background:#E6F1FB}
+.plan-option label .plan-name{font-size:12px;font-weight:700;color:#1a1a2e;display:block;margin-bottom:2px}
+.plan-option label .plan-price{font-size:13px;font-weight:800;color:var(--blue);display:block}
+.plan-option label .plan-price-note{font-size:10px;font-weight:600;color:#888}
+.plan-option input:checked+label .plan-name{color:var(--blue)}
+
+/* ---- Results ---- */
+.calc-results{background:#fff;border-radius:20px;padding:32px;border:1px solid rgba(5,132,236,0.1);box-shadow:0 4px 24px rgba(5,132,236,0.06);position:sticky;top:24px}
+.calc-results h3{font-size:18px;font-weight:800;color:#1a1a2e;margin-bottom:24px}
+.result-roi-circle{text-align:center;padding:24px 0;margin-bottom:24px;border-bottom:1px solid #E5E7EB}
+.roi-number{font-size:clamp(48px,6vw,72px);font-weight:800;line-height:1}
+.roi-suffix{font-size:clamp(20px,2.5vw,28px);font-weight:800}
+.roi-label{font-size:13px;color:#888;font-weight:600;margin-top:4px}
+.roi-green{color:#059669}
+.roi-yellow{color:#D97706}
+.roi-red{color:#DC2626}
+.result-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:20px}
+.result-item{background:var(--off);border-radius:12px;padding:14px 16px}
+.result-item-label{font-size:11px;font-weight:700;color:#888;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:4px}
+.result-item-value{font-size:18px;font-weight:800;color:#1a1a2e}
+.result-item-value.positive{color:#059669}
+.result-item-value.negative{color:#DC2626}
+.result-item-value.neutral{color:var(--blue)}
+.result-payback{text-align:center;padding:16px;background:#E6F1FB;border-radius:12px;margin-bottom:24px}
+.result-payback .payback-num{font-size:28px;font-weight:800;color:var(--blue);display:block}
+.result-payback .payback-label{font-size:12px;color:#0468BE;font-weight:600}
+.result-cta{display:block;text-align:center;background:var(--blue);color:#fff;font-weight:700;font-size:14px;padding:14px 28px;border-radius:10px;text-decoration:none;transition:transform 0.15s}
+.result-cta:hover{transform:translateY(-2px)}
+
+/* ---- HOW IT WORKS ---- */
+.how-section{padding:80px 5%}
+.how-inner{max-width:780px;margin:0 auto}
+.how-inner h2{font-size:clamp(26px,3.5vw,36px);font-weight:800;color:#1a1a2e;margin-bottom:8px;letter-spacing:-0.5px;text-align:center}
+.how-inner>p{font-size:15px;color:#555;margin-bottom:40px;text-align:center}
+.how-step{display:grid;grid-template-columns:auto 1fr;gap:16px;padding:20px 0;border-bottom:1px solid #E5E7EB}
+.how-step:last-child{border-bottom:none}
+.how-step-num{width:36px;height:36px;background:var(--blue);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:800;color:#fff;flex-shrink:0;margin-top:2px}
+.how-step h4{font-size:15px;font-weight:700;color:#1a1a2e;margin-bottom:4px}
+.how-step p{font-size:13px;color:#666;line-height:1.7}
+.how-step code{background:#E6F1FB;color:#0468BE;font-size:12px;padding:2px 6px;border-radius:4px;font-family:'Plus Jakarta Sans',sans-serif;font-weight:600}
+
+/* ---- CTA ---- */
+.cta-section{background:var(--blue);padding:80px 5%;text-align:center}
+.cta-inner{max-width:600px;margin:0 auto}
+.cta-section h2{font-size:clamp(28px,4vw,44px);font-weight:800;color:#fff;line-height:1.15;margin-bottom:12px;letter-spacing:-0.5px}
+.cta-section p{font-size:15px;color:rgba(255,255,255,0.8);margin-bottom:28px}
+.cta-btn{background:#fff;color:var(--blue);font-weight:700;font-size:14px;padding:14px 32px;border-radius:10px;text-decoration:none;display:inline-block;transition:transform 0.15s}
+.cta-btn:hover{transform:translateY(-2px)}
+
+/* ---- FOOTER ---- */
+footer{background:#000;padding:48px 5%}
+.footer-inner{max-width:1080px;margin:0 auto;display:grid;grid-template-columns:1fr auto auto;gap:40px;align-items:start}
+.footer-logo-wrap img{height:96px;width:auto;display:block;margin-bottom:6px}
+.footer-copy{font-size:12px;color:#555;margin-top:4px}
+.footer-links h4{font-size:14px;font-weight:700;color:#fff;margin-bottom:16px}
+.footer-links ul{list-style:none;display:flex;flex-direction:column;gap:10px}
+.footer-links li a{font-size:13px;color:#aaa;text-decoration:none;transition:color 0.15s;font-weight:600}
+.footer-links li a:hover{color:#fff}
+
+/* ---- RESPONSIVE ---- */
+@media(max-width:768px){
+  nav{padding:0 20px}
+  .nav-right{display:none}
+  .nav-hamburger{display:block}
+  .hero{padding:100px 20px 60px}
+  .calc-section{padding:40px 20px 60px}
+  .calc-inner{grid-template-columns:1fr}
+  .calc-results{position:static}
+  .result-grid{grid-template-columns:1fr}
+  .plan-selector{grid-template-columns:1fr}
+  .footer-inner{grid-template-columns:1fr}
+  .how-section{padding:60px 20px}
+  .cta-section{padding:60px 20px}
+}
+</style>
+</head>
+<body>
+
+<!-- ============================================================
+     NAV
+     ============================================================ -->
+<nav>
+<a href="../index.html" style="text-decoration:none">
+  <div class="nav-logo-wrap">
+    <img src="../images/Beta Dark.png" alt="Dashello" style="height:96px;width:auto;display:block">
+  </div>
+</a>
+<div class="nav-right">
+  <a href="index.html" class="nav-link">ROI Calculator</a>
+  <a href="https://app.dashello.co" class="nav-link">Log in</a>
+  <a href="../pricing/index.html" class="nav-cta">Try For Free</a>
+</div>
+<button class="nav-hamburger" onclick="document.getElementById('mobileMenu').classList.toggle('open')" aria-label="Menu">
+  <i class="ti ti-menu-2"></i>
+</button>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="index.html">ROI Calculator</a>
+  <a href="https://app.dashello.co">Log in</a>
+  <a href="../pricing/index.html">Try For Free</a>
+</div>
+<!-- END: NAV -->
+
+
+<!-- ============================================================
+     HERO
+     ============================================================ -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="section-tag-white">ROI Calculator</div>
+    <h1>See what Dashello is worth to your business</h1>
+    <p>Enter your numbers below and see exactly how much time and money your team can save — and how fast you'll see a return.</p>
+  </div>
+</section>
+<!-- END: HERO -->
+
+
+<!-- ============================================================
+     CALCULATOR
+     ============================================================ -->
+<section class="calc-section" id="calculator">
+  <div class="calc-inner">
+
+    <!-- LEFT: INPUT FORM -->
+    <div class="calc-form">
+      <h3>Your numbers</h3>
+
+      <div class="calc-field">
+        <label>Number of users <span>Who would use Dashello?</span></label>
+        <div class="range-row">
+          <input type="range" class="calc-input" id="numUsers" min="1" max="100" value="5" oninput="updateRange(this)">
+          <span class="range-val" id="numUsersVal">5</span>
+        </div>
+      </div>
+
+      <div class="calc-field">
+        <label>Average hourly cost <span>Burdened rate per employee</span></label>
+        <div class="range-row">
+          <input type="range" class="calc-input" id="hourlyRate" min="10" max="200" value="35" oninput="updateRange(this)">
+          <span class="range-val" id="hourlyRateVal">$35</span>
+        </div>
+      </div>
+
+      <div class="calc-field">
+        <label>Hours saved per user / week <span>Less admin, more billable time</span></label>
+        <div class="range-row">
+          <input type="range" class="calc-input" id="hoursSaved" min="1" max="40" value="5" oninput="updateRange(this)">
+          <span class="range-val" id="hoursSavedVal">5</span>
+        </div>
+      </div>
+
+      <div class="calc-field">
+        <label>Projects per year <span>How many projects you handle annually</span></label>
+        <div class="range-row">
+          <input type="range" class="calc-input" id="projectsPerYear" min="1" max="500" value="20" oninput="updateRange(this)">
+          <span class="range-val" id="projectsPerYearVal">20</span>
+        </div>
+      </div>
+
+      <div class="calc-field">
+        <label>Average project value <span>Typical contract value</span></label>
+        <div class="range-row">
+          <input type="range" class="calc-input" id="avgProjectValue" min="1000" max="5000000" value="50000" step="1000" oninput="updateRange(this)">
+          <span class="range-val" id="avgProjectValueVal">$50K</span>
+        </div>
+      </div>
+
+      <div class="calc-field">
+        <label>Error / change order rate <span>% of projects with costly changes</span></label>
+        <div class="range-row">
+          <input type="range" class="calc-input" id="errorRate" min="0" max="50" value="15" oninput="updateRange(this)">
+          <span class="range-val" id="errorRateVal">15%</span>
+        </div>
+      </div>
+
+      <div class="calc-field">
+        <label>Your plan</label>
+        <div class="plan-selector">
+          <div class="plan-option">
+            <input type="radio" name="plan" id="planFree" value="free" onchange="calculateROI()">
+            <label for="planFree">
+              <span class="plan-name">Free</span>
+              <span class="plan-price">$0</span>
+              <span class="plan-price-note">/mo</span>
+            </label>
+          </div>
+          <div class="plan-option">
+            <input type="radio" name="plan" id="planPro" value="pro" checked onchange="calculateROI()">
+            <label for="planPro">
+              <span class="plan-name">Pro</span>
+              <span class="plan-price">$99</span>
+              <span class="plan-price-note">/mo</span>
+            </label>
+          </div>
+          <div class="plan-option">
+            <input type="radio" name="plan" id="planDfy" value="dfy" onchange="calculateROI()">
+            <label for="planDfy">
+              <span class="plan-name">DFY</span>
+              <span class="plan-price">$3,000</span>
+              <span class="plan-price-note">/mo</span>
+            </label>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- END: INPUT FORM -->
+
+    <!-- RIGHT: RESULTS -->
+    <div class="calc-results" id="results">
+      <h3>Your results</h3>
+
+      <div class="result-roi-circle">
+        <div class="roi-number" id="roiDisplay"><span id="roiValue">10,043</span><span class="roi-suffix">%</span></div>
+        <div class="roi-label">Estimated ROI</div>
+      </div>
+
+      <div class="result-grid">
+        <div class="result-item">
+          <div class="result-item-label">Time Savings</div>
+          <div class="result-item-value neutral" id="timeSavingsDisplay">$45,500</div>
+        </div>
+        <div class="result-item">
+          <div class="result-item-label">Error Savings</div>
+          <div class="result-item-value neutral" id="errorSavingsDisplay">$75,000</div>
+        </div>
+        <div class="result-item">
+          <div class="result-item-label">Total Annual Savings</div>
+          <div class="result-item-value positive" id="totalSavingsDisplay">$120,500</div>
+        </div>
+        <div class="result-item">
+          <div class="result-item-label">Dashello Cost / yr</div>
+          <div class="result-item-value" id="costDisplay" style="color:#888">$1,188</div>
+        </div>
+        <div class="result-item" style="grid-column:1/-1">
+          <div class="result-item-label">Net Annual Benefit</div>
+          <div class="result-item-value positive" id="netBenefitDisplay">$119,312</div>
+        </div>
+      </div>
+
+      <div class="result-payback">
+        <span class="payback-num"><span id="paybackDisplay">0.1</span> months</span>
+        <span class="payback-label">Estimated payback period</span>
+      </div>
+
+      <a href="../pricing/index.html" class="result-cta">Get started with Dashello</a>
+    </div>
+    <!-- END: RESULTS -->
+
+  </div>
+</section>
+<!-- END: CALCULATOR -->
+
+
+<!-- ============================================================
+     HOW IT WORKS
+     ============================================================ -->
+<section class="how-section">
+  <div class="how-inner">
+    <h2>How the math works</h2>
+    <p>Every calculation is based on real-world construction industry benchmarks. Here's the breakdown.</p>
+
+    <div class="how-step">
+      <div class="how-step-num">1</div>
+      <div>
+        <h4>Time savings</h4>
+        <p><code>hours saved × hourly rate × users × 52 weeks</code></p>
+        <p>Dashello eliminates manual data entry, scattered spreadsheets, and time wasted hunting for project info. Every hour saved goes back to running your business.</p>
+      </div>
+    </div>
+
+    <div class="how-step">
+      <div class="how-step-num">2</div>
+      <div>
+        <h4>Error reduction</h4>
+        <p><code>error rate × avg project value × projects × 50%</code></p>
+        <p>Construction businesses lose an average of 15% of project value to errors, change orders, and miscommunication. Dashello's centralized data and decision framework cuts that by roughly half — a conservative estimate based on customer results.</p>
+      </div>
+    </div>
+
+    <div class="how-step">
+      <div class="how-step-num">3</div>
+      <div>
+        <h4>Total savings &amp; cost</h4>
+        <p><code>Total Savings = Time Savings + Error Savings</code><br>
+        <code>Dashello Cost = plan price × 12 months</code></p>
+        <p>We add up everything you save, then subtract what you pay for Dashello. The result is your net annual benefit.</p>
+      </div>
+    </div>
+
+    <div class="how-step">
+      <div class="how-step-num">4</div>
+      <div>
+        <h4>ROI &amp; payback</h4>
+        <p><code>ROI = (Net Benefit ÷ Dashello Cost) × 100</code><br>
+        <code>Payback = Dashello Cost ÷ (Total Savings ÷ 12)</code></p>
+        <p>ROI tells you how many cents you get back for every dollar you spend. Payback period shows how many months until your investment pays for itself.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+<!-- END: HOW IT WORKS -->
+
+
+<!-- ============================================================
+     CTA
+     ============================================================ -->
+<section class="cta-section">
+  <div class="cta-inner">
+    <h2>Ready to see it in action?</h2>
+    <p>Start free, no credit card required. Upgrade when you're ready.</p>
+    <a href="../pricing/index.html" class="cta-btn">Try Dashello Free</a>
+  </div>
+</section>
+<!-- END: CTA -->
+
+
+<!-- ============================================================
+     FOOTER
+     ============================================================ -->
+<footer>
+  <div class="footer-inner">
+    <div>
+      <a href="../index.html" style="text-decoration:none">
+        <div class="footer-logo-wrap">
+          <img src="../images/Beta Dark.png" alt="Dashello" style="height:96px;width:auto;display:block;margin-bottom:6px">
+        </div>
+      </a>
+      <div class="footer-copy" id="footer-copy"></div>
+    </div>
+    <div class="footer-links">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="../about.html">About</a></li>
+        <li><a href="../blog/index.html">Blog</a></li>
+        <li><a href="../contact.html">Contact</a></li>
+        <li><a href="../jobs.html">Jobs</a></li>
+        <li><a href="../pricing/index.html">Pricing</a></li>
+        <li><a href="../features/index.html">Features</a></li>
+        <li><a href="index.html">ROI Calculator</a></li>
+        <li><a href="https://app.dashello.co/templates">Templates</a></li>
+        <li><a href="https://app.dashello.co/dev">Documentation</a></li>
+        <li><a href="../privacy.html">Privacy &amp; Security</a></li>
+      </ul>
+    </div>
+    <div class="footer-links">
+      <h4>Integrations</h4>
+      <ul>
+        <li><a href="../blog/google-sheets-integration/">Google Sheets</a></li>
+        <li><a href="../blog/jobtread-integration/">JobTread</a></li>
+        <li><a href="../blog/make-integration/">Make</a></li>
+        <li><a href="../blog/quickbooks-integration/">QuickBooks</a></li>
+        <li><a href="../blog/stripe-integration/">Stripe</a></li>
+        <li><a href="../blog/zapier-integration/">Zapier</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+<script>
+document.getElementById('footer-copy').textContent = '\u00A9' + new Date().getFullYear() + ' Trinitatis Licensing Inc. All Rights Reserved.';
+</script>
+<!-- END: FOOTER -->
+
+
+<!-- ============================================================
+     CALCULATOR SCRIPT
+     ============================================================ -->
+<script>
+function $(id){return document.getElementById(id)}
+
+function fmt(n){
+  if(n>=1000000) return '$'+(n/1000000).toFixed(1)+'M'
+  if(n>=1000) return '$'+Math.round(n).toLocaleString()
+  if(n>=0) return '$'+Math.round(n)
+  return '-$'+Math.round(Math.abs(n)).toLocaleString()
+}
+
+function fmtCompact(n){
+  if(n>=1000000) return (n/1000000).toFixed(1)+'M'
+  if(n>=1000) return Math.round(n/1000)+'K'
+  return Math.round(n).toString()
+}
+
+function updateRange(el){
+  var val=parseFloat(el.value)
+  if(el.id==='hourlyRate') $(el.id+'Val').textContent='$'+val
+  else if(el.id==='avgProjectValue'){
+    if(val>=1000000) $(el.id+'Val').textContent='$'+(val/1000000).toFixed(1)+'M'
+    else if(val>=1000) $(el.id+'Val').textContent='$'+Math.round(val/1000)+'K'
+    else $(el.id+'Val').textContent='$'+val
+  }
+  else if(el.id==='errorRate') $(el.id+'Val').textContent=val+'%'
+  else $(el.id+'Val').textContent=val
+  calculateROI()
+}
+
+function calculateROI(){
+  var numUsers=parseFloat($('numUsers').value)||0
+  var hourlyRate=parseFloat($('hourlyRate').value)||0
+  var hoursSaved=parseFloat($('hoursSaved').value)||0
+  var projectsPerYear=parseFloat($('projectsPerYear').value)||0
+  var avgProjectValue=parseFloat($('avgProjectValue').value)||0
+  var errorRate=parseFloat($('errorRate').value)||0
+
+  var planEl=document.querySelector('input[name="plan"]:checked')
+  var plan=planEl?planEl.value:'pro'
+
+  var timeSavings=hoursSaved*hourlyRate*numUsers*52
+  var errorSavings=(errorRate/100)*avgProjectValue*projectsPerYear*0.5
+  var totalSavings=timeSavings+errorSavings
+
+  var monthlyCost=plan==='free'?0:plan==='pro'?99:3000
+  var annualCost=monthlyCost*12
+  var netBenefit=totalSavings-annualCost
+  var roi=annualCost>0?(netBenefit/annualCost)*100:(totalSavings>0?9999:0)
+  var payback=totalSavings>0&&annualCost>0?annualCost/(totalSavings/12):0
+
+  $('timeSavingsDisplay').textContent=fmt(timeSavings)
+  $('errorSavingsDisplay').textContent=fmt(errorSavings)
+  $('totalSavingsDisplay').textContent=fmt(totalSavings)
+  $('costDisplay').textContent=fmt(annualCost)
+  $('netBenefitDisplay').textContent=fmt(netBenefit)
+  $('netBenefitDisplay').className='result-item-value '+(netBenefit>=0?'positive':'negative')
+
+  var roiEl=$('roiValue')
+  var roiColor=$('roiDisplay')
+  if(roi>=9999){
+    roiEl.textContent='\u221E'
+    roiColor.className='roi-number roi-green'
+  }else{
+    roiEl.textContent=Math.round(roi).toLocaleString()
+    roiColor.className='roi-number '+(roi>=200?'roi-green':roi>=100?'roi-yellow':'roi-red')
+  }
+
+  $('paybackDisplay').textContent=payback.toFixed(1)
+}
+
+calculateROI()
+</script>
+
+</body>
+</html>

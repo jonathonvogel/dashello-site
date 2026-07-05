@@ -44,7 +44,7 @@ body{font-family:'Plus Jakarta Sans',sans-serif;background:#fff;color:#1a1a2e;ov
 .section-sub{font-size:15px;color:#555;margin-bottom:40px}
 .section-sub-white{font-size:15px;color:rgba(255,255,255,0.8);margin-bottom:32px}
 
-/* ---- SHARED IMAGE STYLE (who-it-for style — always fully visible) ---- */
+/* ---- SHARED IMAGE STYLE ---- */
 .pg-img{width:100%;border-radius:20px;display:block;object-fit:cover;object-position:center top}
 
 /* ---- BUTTONS ---- */
@@ -418,9 +418,13 @@ footer{background:#000;padding:48px 5%}
 <section class="hero">
   <div class="hero-inner">
     <div class="hero-text">
-      <div class="hero-eyebrow"><i class="ti ti-chart-bar" aria-hidden="true"></i> Messy Data? You Can Track That.</div>
-      <h1>Know Your Numbers. Make Better Decisions. Grow Your Business.</h1>
-      <p class="hero-sub">Dashello puts all your business numbers in one place. So you always know your next move.</p>
+      <h1>Messy Data? You Can Track That.</h1>
+      <p class="hero-sub" style="margin-bottom:20px">The only dashboard app that helps you:</p>
+      <div class="hero-steps">
+        <div class="hero-step"><div class="step-dot"><i class="ti ti-check"></i></div> Know Your Numbers</div>
+        <div class="hero-step"><div class="step-dot"><i class="ti ti-check"></i></div> Make Better Decisions</div>
+        <div class="hero-step"><div class="step-dot"><i class="ti ti-check"></i></div> Grow Your Business</div>
+      </div>
       <a href="#" class="btn-white btn-global">Try For Free</a>
       <div class="hero-mobile-img">
         <img src="images/2023/08/Smiling-Girl-Using-Dashello-App.png" alt="Dashello in use">
@@ -547,15 +551,15 @@ footer{background:#000;padding:48px 5%}
 <!-- ============================================================
      SECURITY AND PRIVACY SECTION
      ============================================================ -->
-<section class="problem" style="background:var(--off)">
+<section class="problem" style="background:var(--blue)">
   <div class="problem-inner" style="grid-template-columns:1fr;text-align:center;max-width:720px">
     <div class="problem-text">
-      <div class="section-tag">Pick What Fits</div>
-      <h2>You Can Track That Today.</h2>
-      <p>Start seeing your numbers in one place. No credit card needed.</p>
+      <div class="section-tag-white">Pick What Fits</div>
+      <h2 style="font-size:clamp(26px,3.5vw,36px);font-weight:800;color:#fff;margin-bottom:8px;letter-spacing:-0.5px">You Can Track That Today.</h2>
+      <p style="font-size:15px;color:rgba(255,255,255,0.8);margin-bottom:0">Start seeing your numbers in one place. No credit card needed.</p>
     </div>
   </div>
-  <div style="max-width:1080px;margin:0 auto;position:relative;z-index:1;margin-top:-40px">
+  <div style="max-width:1080px;margin:0 auto;position:relative;z-index:1;margin-top:24px">
     <script async src="https://js.stripe.com/v3/pricing-table.js"></script>
     <stripe-pricing-table pricing-table-id="prctbl_1To1yRH8Cx0ytOxIDzSTgIpK"
     publishable-key="pk_live_51PbYkuH8Cx0ytOxI1fONmw99iH45LrEudFKTuHuW9QAL1SIuBsGVlx9z6pCyaiV7f5i55OGyQUTQQUPvk20WF4WR00cW2aDW3Z">
