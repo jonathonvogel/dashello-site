@@ -23,16 +23,17 @@ window.addEventListener('DOMContentLoaded', function() {
 
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
+html{overflow-x:hidden}
 :root{--blue:#0584EC;--blue-dark:#0468BE;--navy:#0F172A;--off:#F4F8FF}
 body{font-family:'Plus Jakarta Sans',sans-serif;background:#fff;color:#1a1a2e;overflow-x:hidden}
 
 /* ---- SHARED UTILITIES ---- */
-.section-tag{display:inline-block;background:#E6F1FB;color:#0468BE;font-size:15px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:5px 12px;border-radius:6px;margin-bottom:16px}
-.section-tag-white{display:inline-block;background:rgba(255,255,255,0.15);color:#fff;font-size:15px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:5px 12px;border-radius:6px;margin-bottom:16px}
-.section-title{font-size:clamp(26px,3.5vw,40px);font-weight:800;color:#1a1a2e;line-height:1.2;margin-bottom:12px;letter-spacing:-0.5px}
-.section-title-white{font-size:clamp(26px,3.5vw,40px);font-weight:800;color:#fff;line-height:1.2;margin-bottom:12px;letter-spacing:-0.5px}
+.section-tag{display:inline-block;background:#E6F1FB;color:#0468BE;font-size:20px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:5px 12px;border-radius:6px;margin-bottom:16px}
+.section-tag-white{display:inline-block;background:rgba(255,255,255,0.15);color:#fff;font-size:20px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:5px 12px;border-radius:6px;margin-bottom:16px}
+.section-title{font-size:clamp(30px,4vw,48px);font-weight:800;color:#1a1a2e;line-height:1.2;margin-bottom:12px;letter-spacing:-0.5px}
+.section-title-white{font-size:clamp(30px,4vw,48px);font-weight:800;color:#fff;line-height:1.2;margin-bottom:12px;letter-spacing:-0.5px}
 .section-sub{font-size:20px;color:#555;line-height:1.75;margin-bottom:32px;max-width:620px}
-.section-sub-white{font-size:15px;color:rgba(255,255,255,0.8);line-height:1.75;margin-bottom:32px;max-width:600px}
+.section-sub-white{font-size:20px;color:rgba(255,255,255,0.8);line-height:1.75;margin-bottom:32px;max-width:600px}
 
 /* ---- BUTTONS ---- */
 .btn-white{background:#fff;color:var(--blue);font-weight:700;font-size:24px;padding:26px 56px;border-radius:16px;text-decoration:none;display:inline-block;transition:transform 0.15s;margin-top:48px}
@@ -42,7 +43,7 @@ body{font-family:'Plus Jakarta Sans',sans-serif;background:#fff;color:#1a1a2e;ov
 .btn-center{text-align:center;margin-top:8px}
 
 /* ---- BADGE ---- */
-.badge{display:inline-flex;align-items:center;gap:5px;background:rgba(255,255,255,0.15);border:1px solid rgba(255,255,255,0.25);border-radius:999px;padding:5px 12px;font-size:15px;color:#fff;font-weight:600}
+.badge{display:inline-flex;align-items:center;gap:5px;background:rgba(255,255,255,0.15);border:1px solid rgba(255,255,255,0.25);border-radius:999px;padding:5px 12px;font-size:20px;color:#fff;font-weight:600}
 
 /* ============================================================
    NAV
@@ -51,7 +52,7 @@ nav{background:transparent;height:112px;display:flex;align-items:center;justify-
 .nav-inner{max-width:1080px;width:100%;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:0 20px}
 .nav-logo-wrap{display:flex;flex-direction:column;gap:2px}
 .nav-logo-wrap img{height:128px;width:auto}
-.nav-cta{background:#fff;color:var(--blue);font-weight:700;font-size:15px;padding:10px 22px;border-radius:8px;text-decoration:none;transition:transform 0.15s}
+.nav-cta{background:#fff;color:var(--blue);font-weight:700;font-size:20px;padding:10px 22px;border-radius:8px;text-decoration:none;transition:transform 0.15s}
 .nav-cta:hover{transform:scale(1.03)}
 .nav-right{display:flex;align-items:center;gap:16px}
 .nav-link{font-size:18px;color:rgba(255,255,255,0.8);text-decoration:none;font-weight:600;transition:color 0.15s}
@@ -59,7 +60,7 @@ nav{background:transparent;height:112px;display:flex;align-items:center;justify-
 .nav-hamburger{display:none;background:none;border:none;color:#fff;font-size:24px;cursor:pointer;padding:4px;line-height:1}
 .mobile-menu{display:none;position:fixed;top:112px;left:0;right:0;background:var(--navy);padding:20px;z-index:99;flex-direction:column;gap:0;max-height:calc(100vh - 112px);overflow-y:auto}
 .mobile-menu.open{display:flex}
-.mobile-menu a{font-size:15px;color:#fff;text-decoration:none;font-weight:600;padding:10px 0;border-bottom:1px solid rgba(255,255,255,0.1)}
+.mobile-menu a{font-size:20px;color:#fff;text-decoration:none;font-weight:600;padding:10px 0;border-bottom:1px solid rgba(255,255,255,0.1)}
 .mobile-menu a:last-child{border-bottom:none}
 .mobile-menu .mobile-cta{display:block;background:#fff;color:var(--blue);font-weight:700;font-size:22px;padding:16px 24px;border-radius:14px;text-decoration:none;text-align:center;margin-top:12px;border-bottom:none}
 
@@ -79,7 +80,7 @@ nav{background:transparent;height:112px;display:flex;align-items:center;justify-
    ============================================================ */
 .toc-wrap{background:var(--off);padding:40px 5%}
 .toc-inner{max-width:820px;margin:0 auto}
-.toc-inner h2{font-size:16px;font-weight:700;margin-bottom:16px;color:#1a1a2e}
+.toc-inner h2{font-size:22px;font-weight:700;margin-bottom:16px;color:#1a1a2e}
 .toc-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
 .toc-grid a{font-size:18px;color:var(--blue);text-decoration:none;font-weight:600;padding:4px 0;transition:color 0.15s}
 .toc-grid a:hover{color:var(--blue-dark);text-decoration:underline}
@@ -91,14 +92,14 @@ nav{background:transparent;height:112px;display:flex;align-items:center;justify-
 .content-inner{max-width:820px;margin:0 auto}
 .policy-section{margin-bottom:48px;scroll-margin-top:90px}
 .policy-section h2{font-size:clamp(20px,2.5vw,28px);font-weight:800;color:#1a1a2e;margin-bottom:16px;letter-spacing:-0.3px;padding-bottom:8px;border-bottom:2px solid var(--off)}
-.policy-section h3{font-size:16px;font-weight:700;color:#1a1a2e;margin-bottom:10px;margin-top:48px}
-.policy-section p{font-size:14px;color:#444;line-height:1.8;margin-bottom:14px}
-.policy-section p em{color:#888;font-style:italic;display:block;font-size:14px;padding:12px 16px;background:var(--off);border-radius:8px;margin:16px 0}
+.policy-section h3{font-size:22px;font-weight:700;color:#1a1a2e;margin-bottom:10px;margin-top:48px}
+.policy-section p{font-size:20px;color:#444;line-height:1.8;margin-bottom:14px}
+.policy-section p em{color:#888;font-style:italic;display:block;font-size:20px;padding:12px 16px;background:var(--off);border-radius:8px;margin:16px 0}
 .policy-section ul{list-style:none;display:flex;flex-direction:column;gap:6px;margin:12px 0 16px;padding-left:0}
-.policy-section ul li{font-size:14px;color:#444;line-height:1.6;padding-left:20px;position:relative}
+.policy-section ul li{font-size:20px;color:#444;line-height:1.6;padding-left:20px;position:relative}
 .policy-section ul li::before{content:'\00B7';position:absolute;left:4px;color:var(--blue);font-weight:800}
 .policy-section .highlight-box{background:var(--off);border-left:3px solid var(--blue);border-radius:8px;padding:16px 20px;margin:16px 0}
-.policy-section .highlight-box p{margin-bottom:0;font-size:14px;color:#1a1a2e;font-weight:600}
+.policy-section .highlight-box p{margin-bottom:0;font-size:20px;color:#1a1a2e;font-weight:600}
 
 /* ============================================================
    FOOTER
@@ -107,8 +108,8 @@ footer{background:#000;padding:48px 5%}
 .footer-inner{max-width:1080px;margin:0 auto;display:grid;grid-template-columns:1fr auto auto auto;gap:40px;align-items:start}
 .footer-logo-wrap img{height:128px;width:auto;display:block;margin-bottom:6px}
 .footer-tagline{color:#fff;font-size:10.5px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;margin-top:3px;line-height:1;padding-left:1px;margin-bottom:8px}
-.footer-copy{font-size:16px;color:#555;margin-top:4px}
-.footer-links h4{font-size:14px;font-weight:700;color:#fff;margin-bottom:16px}
+.footer-copy{font-size:22px;color:#555;margin-top:4px}
+.footer-links h4{font-size:20px;font-weight:700;color:#fff;margin-bottom:16px}
 .footer-links ul{list-style:none;display:flex;flex-direction:column;gap:10px}
 .footer-links li a{font-size:18px;color:#aaa;text-decoration:none;transition:color 0.15s;font-weight:600}
 .footer-links li a:hover{color:#fff}
@@ -120,6 +121,8 @@ footer{background:#000;padding:48px 5%}
   .nav-inner{padding:0 16px}
   .nav-right{display:none}
   .nav-hamburger{display:block}
+  .nav-logo-wrap img{height:96px}
+  .nav-hamburger{font-size:32px;padding:8px}
   .hero{padding:100px 20px 60px}
   .toc-wrap,.content{padding-left:20px;padding-right:20px}
   .toc-grid{grid-template-columns:1fr}
@@ -267,7 +270,7 @@ footer{background:#000;padding:48px 5%}
 
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:20px 0">
         <div style="background:rgba(5,132,236,0.06);border:1px solid rgba(5,132,236,0.2);border-radius:12px;padding:20px">
-          <h3 style="font-size:14px;font-weight:700;color:#0468BE;margin-bottom:8px"><i class="ti ti-shield-check" style="font-size:16px;vertical-align:-2px;margin-right:6px" aria-hidden="true"></i> Using Dashello's private AI keys</h3>
+          <h3 style="font-size:20px;font-weight:700;color:#0468BE;margin-bottom:8px"><i class="ti ti-shield-check" style="font-size:22px;vertical-align:-2px;margin-right:6px" aria-hidden="true"></i> Using Dashello's private AI keys</h3>
           <ul style="font-size:18px;color:#444;line-height:1.7">
             <li>Dashello manages the API relationship with providers</li>
             <li>Quality monitoring, rate limiting, and error handling included</li>
@@ -277,7 +280,7 @@ footer{background:#000;padding:48px 5%}
           </ul>
         </div>
         <div style="background:rgba(5,132,236,0.06);border:1px solid rgba(5,132,236,0.2);border-radius:12px;padding:20px">
-          <h3 style="font-size:14px;font-weight:700;color:#0468BE;margin-bottom:8px"><i class="ti ti-key" style="font-size:16px;vertical-align:-2px;margin-right:6px" aria-hidden="true"></i> Using your own AI API key</h3>
+          <h3 style="font-size:20px;font-weight:700;color:#0468BE;margin-bottom:8px"><i class="ti ti-key" style="font-size:22px;vertical-align:-2px;margin-right:6px" aria-hidden="true"></i> Using your own AI API key</h3>
           <ul style="font-size:18px;color:#444;line-height:1.7">
             <li>Direct privacy relationship between you and the AI provider</li>
             <li>Requests bypass Dashello's optimization and monitoring</li>
@@ -293,7 +296,7 @@ footer{background:#000;padding:48px 5%}
       <p>Both options keep your dashboard data within Dashello. The difference is only in who holds the API relationship with the AI provider  -  us or you.</p>
 
       <div class="highlight-box" style="margin-top:20px">
-        <p><i class="ti ti-info-circle" style="font-size:15px;vertical-align:-2px;margin-right:6px" aria-hidden="true"></i> You can switch between private and personal AI keys at any time in Settings → AI. No data is lost when switching. By default, all accounts use Dashello's private AI keys.</p>
+        <p><i class="ti ti-info-circle" style="font-size:20px;vertical-align:-2px;margin-right:6px" aria-hidden="true"></i> You can switch between private and personal AI keys at any time in Settings → AI. No data is lost when switching. By default, all accounts use Dashello's private AI keys.</p>
       </div>
     </div>
 

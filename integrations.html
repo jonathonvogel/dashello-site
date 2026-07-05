@@ -20,9 +20,10 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
+html{overflow-x:hidden}
 :root{--blue:#0584EC;--blue-dark:#0468BE;--navy:#0F172A;--off:#F4F8FF}
 body{font-family:'Plus Jakarta Sans',sans-serif;background:#fff;color:#1a1a2e;overflow-x:hidden}
-.section-tag-white{display:inline-block;background:rgba(255,255,255,0.15);color:#fff;font-size:15px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:5px 12px;border-radius:6px;margin-bottom:16px}
+.section-tag-white{display:inline-block;background:rgba(255,255,255,0.15);color:#fff;font-size:20px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:5px 12px;border-radius:6px;margin-bottom:16px}
 .cta-btn{background:#fff;color:var(--blue);font-weight:700;font-size:22px;padding:24px 56px;border-radius:16px;text-decoration:none;display:inline-block;transition:transform 0.15s}
 .cta-btn:hover{transform:translateY(-2px)}
 nav{background:transparent;height:112px;display:flex;align-items:center;justify-content:center;position:absolute;top:0;left:0;right:0;z-index:100}
@@ -32,12 +33,12 @@ nav{background:transparent;height:112px;display:flex;align-items:center;justify-
 .nav-right{display:flex;align-items:center;gap:16px}
 .nav-link{font-size:18px;color:rgba(255,255,255,0.8);text-decoration:none;font-weight:600;transition:color 0.15s}
 .nav-link:hover{color:#fff}
-.nav-cta{background:#fff;color:var(--blue);font-weight:700;font-size:15px;padding:10px 22px;border-radius:8px;text-decoration:none;transition:transform 0.15s}
+.nav-cta{background:#fff;color:var(--blue);font-weight:700;font-size:20px;padding:10px 22px;border-radius:8px;text-decoration:none;transition:transform 0.15s}
 .nav-cta:hover{transform:scale(1.03)}
 .nav-hamburger{display:none;background:none;border:none;color:#fff;font-size:24px;cursor:pointer;padding:4px;line-height:1}
 .mobile-menu{display:none;position:fixed;top:112px;left:0;right:0;background:var(--navy);padding:20px;z-index:99;flex-direction:column;gap:0;max-height:calc(100vh - 112px);overflow-y:auto}
 .mobile-menu.open{display:flex}
-.mobile-menu a{font-size:15px;color:#fff;text-decoration:none;font-weight:600;padding:10px 0;border-bottom:1px solid rgba(255,255,255,0.1)}
+.mobile-menu a{font-size:20px;color:#fff;text-decoration:none;font-weight:600;padding:10px 0;border-bottom:1px solid rgba(255,255,255,0.1)}
 .mobile-menu a:last-child{border-bottom:none}
 .mobile-menu .mobile-cta{display:block;background:#fff;color:var(--blue);font-weight:700;font-size:22px;padding:16px 24px;border-radius:14px;text-decoration:none;text-align:center;margin-top:12px;border-bottom:none}
 .hero{background:var(--blue);padding:120px 5% 80px;overflow:hidden;position:relative;text-align:center}
@@ -55,18 +56,18 @@ nav{background:transparent;height:112px;display:flex;align-items:center;justify-
 .int-card:hover{transform:translateY(-3px);box-shadow:0 8px 24px rgba(5,132,236,0.08)}
 .int-icon{width:44px;height:44px;background:#E6F1FB;border-radius:10px;display:flex;align-items:center;justify-content:center;margin-bottom:14px}
 .int-icon i{font-size:18px;color:#0584EC}
-.int-card h3{font-size:15px;font-weight:700;color:#1a1a2e;margin-bottom:6px}
+.int-card h3{font-size:20px;font-weight:700;color:#1a1a2e;margin-bottom:6px}
 .int-card p{font-size:18px;color:#666;line-height:1.6}
-.int-card .learn-more{font-size:16px;color:var(--blue);font-weight:700;margin-top:10px;display:inline-block}
+.int-card .learn-more{font-size:22px;color:var(--blue);font-weight:700;margin-top:10px;display:inline-block}
 .cta-section{background:var(--blue);padding:80px 5%;text-align:center}
 .cta-inner{max-width:600px;margin:0 auto}
-.cta-section h2{font-size:clamp(28px,4vw,44px);font-weight:800;color:#fff;line-height:1.15;margin-bottom:12px;letter-spacing:-0.5px}
-.cta-section p{font-size:15px;color:rgba(255,255,255,0.8);margin-bottom:28px}
+.cta-section h2{font-size:clamp(36px,5vw,52px);font-weight:800;color:#fff;line-height:1.15;margin-bottom:12px;letter-spacing:-0.5px}
+.cta-section p{font-size:20px;color:rgba(255,255,255,0.8);margin-bottom:28px}
 footer{background:#000;padding:48px 5%}
 .footer-inner{max-width:1080px;margin:0 auto;display:grid;grid-template-columns:1fr auto auto auto;gap:40px;align-items:start}
 .footer-logo-wrap img{height:128px;width:auto;display:block;margin-bottom:6px}
-.footer-copy{font-size:16px;color:#555;margin-top:4px}
-.footer-links h4{font-size:14px;font-weight:700;color:#fff;margin-bottom:16px}
+.footer-copy{font-size:22px;color:#555;margin-top:4px}
+.footer-links h4{font-size:20px;font-weight:700;color:#fff;margin-bottom:16px}
 .footer-links ul{list-style:none;display:flex;flex-direction:column;gap:10px}
 .footer-links li a{font-size:18px;color:#aaa;text-decoration:none;transition:color 0.15s;font-weight:600}
 .footer-links li a:hover{color:#fff}
@@ -74,6 +75,8 @@ footer{background:#000;padding:48px 5%}
   .nav-inner{padding:0 16px}
   .nav-right{display:none}
   .nav-hamburger{display:block}
+  .nav-logo-wrap img{height:96px}
+  .nav-hamburger{font-size:32px;padding:8px}
   .hero{padding:100px 20px 60px}
   .intro-section{padding:40px 20px 20px}
   .grid-section{padding:20px 20px 60px}

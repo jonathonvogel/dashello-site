@@ -23,16 +23,17 @@ window.addEventListener('DOMContentLoaded', function() {
 
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
+html{overflow-x:hidden}
 :root{--blue:#0584EC;--blue-dark:#0468BE;--navy:#0F172A;--off:#F4F8FF}
 body{font-family:'Plus Jakarta Sans',sans-serif;background:#fff;color:#1a1a2e;overflow-x:hidden}
 
 /* ---- SHARED UTILITIES ---- */
-.section-tag{display:inline-block;background:#E6F1FB;color:#0468BE;font-size:15px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:5px 12px;border-radius:6px;margin-bottom:16px}
-.section-tag-white{display:inline-block;background:rgba(255,255,255,0.15);color:#fff;font-size:15px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:5px 12px;border-radius:6px;margin-bottom:16px}
-.section-title{font-size:clamp(26px,3.5vw,40px);font-weight:800;color:#1a1a2e;line-height:1.2;margin-bottom:12px;letter-spacing:-0.5px}
-.section-title-white{font-size:clamp(26px,3.5vw,40px);font-weight:800;color:#fff;line-height:1.2;margin-bottom:12px;letter-spacing:-0.5px}
+.section-tag{display:inline-block;background:#E6F1FB;color:#0468BE;font-size:20px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:5px 12px;border-radius:6px;margin-bottom:16px}
+.section-tag-white{display:inline-block;background:rgba(255,255,255,0.15);color:#fff;font-size:20px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:5px 12px;border-radius:6px;margin-bottom:16px}
+.section-title{font-size:clamp(30px,4vw,48px);font-weight:800;color:#1a1a2e;line-height:1.2;margin-bottom:12px;letter-spacing:-0.5px}
+.section-title-white{font-size:clamp(30px,4vw,48px);font-weight:800;color:#fff;line-height:1.2;margin-bottom:12px;letter-spacing:-0.5px}
 .section-sub{font-size:20px;color:#555;line-height:1.75;margin-bottom:32px;max-width:620px}
-.section-sub-white{font-size:15px;color:rgba(255,255,255,0.8);line-height:1.75;margin-bottom:32px;max-width:600px}
+.section-sub-white{font-size:20px;color:rgba(255,255,255,0.8);line-height:1.75;margin-bottom:32px;max-width:600px}
 
 /* ---- IMAGE ---- */
 .pg-img{width:100%;border-radius:20px;display:block;object-fit:cover;object-position:center top}
@@ -51,7 +52,7 @@ nav{background:transparent;height:112px;display:flex;align-items:center;justify-
 .nav-inner{max-width:1080px;width:100%;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:0 20px}
 .nav-logo-wrap{display:flex;flex-direction:column;gap:2px}
 .nav-logo-wrap img{height:128px;width:auto}
-.nav-cta{background:#fff;color:var(--blue);font-weight:700;font-size:15px;padding:10px 22px;border-radius:8px;text-decoration:none;transition:transform 0.15s}
+.nav-cta{background:#fff;color:var(--blue);font-weight:700;font-size:20px;padding:10px 22px;border-radius:8px;text-decoration:none;transition:transform 0.15s}
 .nav-cta:hover{transform:scale(1.03)}
 .nav-right{display:flex;align-items:center;gap:16px}
 .nav-link{font-size:18px;color:rgba(255,255,255,0.8);text-decoration:none;font-weight:600;transition:color 0.15s}
@@ -59,7 +60,7 @@ nav{background:transparent;height:112px;display:flex;align-items:center;justify-
 .nav-hamburger{display:none;background:none;border:none;color:#fff;font-size:24px;cursor:pointer;padding:4px;line-height:1}
 .mobile-menu{display:none;position:fixed;top:112px;left:0;right:0;background:var(--navy);padding:20px;z-index:99;flex-direction:column;gap:0;max-height:calc(100vh - 112px);overflow-y:auto}
 .mobile-menu.open{display:flex}
-.mobile-menu a{font-size:15px;color:#fff;text-decoration:none;font-weight:600;padding:10px 0;border-bottom:1px solid rgba(255,255,255,0.1)}
+.mobile-menu a{font-size:20px;color:#fff;text-decoration:none;font-weight:600;padding:10px 0;border-bottom:1px solid rgba(255,255,255,0.1)}
 .mobile-menu a:last-child{border-bottom:none}
 .mobile-menu .mobile-cta{display:block;background:#fff;color:var(--blue);font-weight:700;font-size:22px;padding:16px 24px;border-radius:14px;text-decoration:none;text-align:center;margin-top:12px;border-bottom:none}
 
@@ -69,7 +70,7 @@ nav{background:transparent;height:112px;display:flex;align-items:center;justify-
 .hero{background:var(--blue);padding:120px 5% 80px;overflow:hidden;position:relative}
 .hero::before{content:'';position:absolute;top:-60px;right:-80px;width:500px;height:500px;background:rgba(255,255,255,0.04);border-radius:50%;pointer-events:none}
 .hero-inner{max-width:1080px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
-.hero-text h1{font-size:clamp(36px,5vw,60px);font-weight:800;color:#fff;line-height:1.12;margin-bottom:20px;letter-spacing:-1px}
+.hero-text h1{font-size:clamp(48px,6vw,72px);font-weight:800;color:#fff;line-height:1.12;margin-bottom:20px;letter-spacing:-1px}
 .hero-text p{font-size:clamp(18px,2.2vw,24px);color:rgba(255,255,255,0.82);line-height:1.7;margin-bottom:8px}
 .hero-img img{width:100%;border-radius:20px;display:block;filter:brightness(0.88) contrast(1.15)}
 
@@ -79,8 +80,8 @@ nav{background:transparent;height:112px;display:flex;align-items:center;justify-
 .value{background:#fff;padding:80px 5%;position:relative;overflow:hidden}
 .value::before{content:'';position:absolute;top:-120px;right:-120px;width:480px;height:480px;background:radial-gradient(circle,rgba(5,132,236,0.07) 0%,transparent 70%);border-radius:50%;pointer-events:none}
 .value-inner{max-width:1080px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;position:relative;z-index:1}
-.value-text h2{font-size:clamp(26px,3.5vw,40px);font-weight:800;color:#1a1a2e;line-height:1.2;margin-bottom:16px;letter-spacing:-0.5px}
-.value-text p{color:#555;font-size:15px;line-height:1.7;margin-bottom:16px}
+.value-text h2{font-size:clamp(30px,4vw,48px);font-weight:800;color:#1a1a2e;line-height:1.2;margin-bottom:16px;letter-spacing:-0.5px}
+.value-text p{color:#555;font-size:20px;line-height:1.7;margin-bottom:16px}
 .value-img img{width:100%;border-radius:20px;display:block}
 
 /* ============================================================
@@ -89,11 +90,11 @@ nav{background:transparent;height:112px;display:flex;align-items:center;justify-
 .empower{background:var(--off);padding:80px 5%}
 .empower-inner{max-width:1080px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
 .empower-img img{width:100%;border-radius:20px;display:block}
-.empower-text h2{font-size:clamp(26px,3.5vw,40px);font-weight:800;color:#1a1a2e;line-height:1.2;margin-bottom:16px;letter-spacing:-0.5px}
-.empower-text p{color:#555;font-size:15px;line-height:1.7;margin-bottom:16px}
+.empower-text h2{font-size:clamp(30px,4vw,48px);font-weight:800;color:#1a1a2e;line-height:1.2;margin-bottom:16px;letter-spacing:-0.5px}
+.empower-text p{color:#555;font-size:20px;line-height:1.7;margin-bottom:16px}
 .empower-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:24px}
 .empower-item{background:#fff;border:1px solid rgba(5,132,236,0.1);border-radius:8px;padding:10px 14px;font-size:18px;color:#1a1a2e;font-weight:600;display:flex;align-items:center;gap:8px}
-.empower-item i{font-size:14px;color:#0584EC}
+.empower-item i{font-size:20px;color:#0584EC}
 
 /* ============================================================
    CHALLENGES
@@ -101,24 +102,24 @@ nav{background:transparent;height:112px;display:flex;align-items:center;justify-
 .challenges{background:var(--blue);padding:80px 5%}
 .challenges-inner{max-width:1080px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
 .challenges-img img{width:100%;border-radius:20px;display:block;filter:brightness(0.88) contrast(1.15)}
-.challenges-text p{font-size:15px;color:rgba(255,255,255,0.82);line-height:1.75;margin-bottom:16px}
+.challenges-text p{font-size:20px;color:rgba(255,255,255,0.82);line-height:1.75;margin-bottom:16px}
 .challenge-list{list-style:none;display:flex;flex-direction:column;gap:10px;margin-bottom:24px}
 .challenge-list li{display:flex;align-items:center;gap:10px;font-size:20px;color:rgba(255,255,255,0.85);font-weight:600}
 .chk-icon{width:22px;height:22px;background:rgba(255,255,255,0.2);border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0}
-.chk-icon i{font-size:15px;color:#fff}
+.chk-icon i{font-size:20px;color:#fff}
 
 /* ============================================================
    INDUSTRY
    ============================================================ */
 .industry{background:#fff;padding:80px 5%}
 .industry-inner{max-width:1080px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
-.industry-text h2{font-size:clamp(26px,3.5vw,40px);font-weight:800;color:#1a1a2e;line-height:1.2;margin-bottom:16px;letter-spacing:-0.5px}
-.industry-text p{color:#555;font-size:15px;line-height:1.7;margin-bottom:16px}
+.industry-text h2{font-size:clamp(30px,4vw,48px);font-weight:800;color:#1a1a2e;line-height:1.2;margin-bottom:16px;letter-spacing:-0.5px}
+.industry-text p{color:#555;font-size:20px;line-height:1.7;margin-bottom:16px}
 .ind-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:24px}
 .ind-card{background:var(--off);border-radius:12px;padding:18px;text-align:center;border:1px solid rgba(5,132,236,0.08)}
 .ind-card i{font-size:28px;color:#0584EC;margin-bottom:8px;display:block}
 .ind-card strong{display:block;font-size:18px;color:#1a1a2e;font-weight:700;margin-bottom:4px}
-.ind-card span{font-size:16px;color:#666;line-height:1.5}
+.ind-card span{font-size:22px;color:#666;line-height:1.5}
 .industry-img img{width:100%;border-radius:20px;display:block}
 
 /* ============================================================
@@ -127,8 +128,8 @@ nav{background:transparent;height:112px;display:flex;align-items:center;justify-
 .partnerships{background:var(--off);padding:80px 5%}
 .partnerships-inner{max-width:1080px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
 .partnerships-img img{width:100%;border-radius:20px;display:block}
-.partnerships-text h2{font-size:clamp(26px,3.5vw,40px);font-weight:800;color:#1a1a2e;line-height:1.2;margin-bottom:16px;letter-spacing:-0.5px}
-.partnerships-text p{color:#555;font-size:15px;line-height:1.7;margin-bottom:16px}
+.partnerships-text h2{font-size:clamp(30px,4vw,48px);font-weight:800;color:#1a1a2e;line-height:1.2;margin-bottom:16px;letter-spacing:-0.5px}
+.partnerships-text p{color:#555;font-size:20px;line-height:1.7;margin-bottom:16px}
 
 /* ============================================================
    CLOSING
@@ -146,8 +147,8 @@ footer{background:#000;padding:48px 5%}
 .footer-inner{max-width:1080px;margin:0 auto;display:grid;grid-template-columns:1fr auto auto auto;gap:40px;align-items:start}
 .footer-logo-wrap img{height:128px;width:auto;display:block;margin-bottom:6px}
 .footer-tagline{color:#fff;font-size:10.5px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;margin-top:3px;line-height:1;padding-left:1px;margin-bottom:8px}
-.footer-copy{font-size:16px;color:#555;margin-top:4px}
-.footer-links h4{font-size:14px;font-weight:700;color:#fff;margin-bottom:16px}
+.footer-copy{font-size:22px;color:#555;margin-top:4px}
+.footer-links h4{font-size:20px;font-weight:700;color:#fff;margin-bottom:16px}
 .footer-links ul{list-style:none;display:flex;flex-direction:column;gap:10px}
 .footer-links li a{font-size:18px;color:#aaa;text-decoration:none;transition:color 0.15s;font-weight:600}
 .footer-links li a:hover{color:#fff}
@@ -159,6 +160,8 @@ footer{background:#000;padding:48px 5%}
   .nav-inner{padding:0 16px}
   .nav-right{display:none}
   .nav-hamburger{display:block}
+  .nav-logo-wrap img{height:96px}
+  .nav-hamburger{font-size:32px;padding:8px}
   .hero-inner,.value-inner,.empower-inner,.challenges-inner,.industry-inner,.partnerships-inner{grid-template-columns:1fr}
   .hero{padding:100px 20px 60px}
   .value,.empower,.challenges,.industry,.partnerships,.about-close{padding-left:20px;padding-right:20px}
@@ -280,7 +283,7 @@ footer{background:#000;padding:48px 5%}
         <li><div class="chk-icon"><i class="ti ti-check" aria-hidden="true"></i></div> Track what matters most to your business</li>
         <li><div class="chk-icon"><i class="ti ti-check" aria-hidden="true"></i></div> Empower your team with clearer direction</li>
       </ul>
-      <p style="color:rgba(255,255,255,0.8);font-size:14px;line-height:1.7">Our software empowers business owners, department heads, and professionals to track their metrics in a practical way, eliminating confusion and enhancing decision-making.</p>
+      <p style="color:rgba(255,255,255,0.8);font-size:20px;line-height:1.7">Our software empowers business owners, department heads, and professionals to track their metrics in a practical way, eliminating confusion and enhancing decision-making.</p>
       <a href="#" class="btn-white btn-global">Try For Free</a>
     </div>
   </div>

@@ -30,10 +30,11 @@
 </script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
+html{overflow-x:hidden}
 :root{--blue:#0584EC;--blue-dark:#0468BE;--navy:#0F172A;--off:#F4F8FF}
 body{font-family:'Plus Jakarta Sans',sans-serif;background:#fff;color:#1a1a2e;overflow-x:hidden}
-.section-tag{display:inline-block;background:#E6F1FB;color:#0468BE;font-size:15px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:5px 12px;border-radius:6px;margin-bottom:16px}
-.section-title{font-size:clamp(26px,3.5vw,40px);font-weight:800;color:#1a1a2e;margin-bottom:8px;letter-spacing:-0.5px}
+.section-tag{display:inline-block;background:#E6F1FB;color:#0468BE;font-size:20px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:5px 12px;border-radius:6px;margin-bottom:16px}
+.section-title{font-size:clamp(30px,4vw,48px);font-weight:800;color:#1a1a2e;margin-bottom:8px;letter-spacing:-0.5px}
 .section-sub{font-size:20px;color:#555;margin-bottom:32px}
 
 /* NAV */
@@ -41,7 +42,7 @@ nav{background:var(--navy);height:112px;display:flex;align-items:center;justify-
 .nav-inner{max-width:1080px;width:100%;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:0 20px}
 .nav-logo-wrap{display:flex;flex-direction:column;gap:2px}
 .nav-logo-wrap img{height:128px;width:auto}
-.nav-tagline{font-size:14px;color:rgba(255,255,255,0.7);font-weight:600;letter-spacing:0.5px;padding-left:2px}
+.nav-tagline{font-size:20px;color:rgba(255,255,255,0.7);font-weight:600;letter-spacing:0.5px;padding-left:2px}
 .nav-right{display:flex;align-items:center;gap:16px}
 .nav-links{display:flex;align-items:center;gap:24px}
 .nav-links a{font-size:18px;color:rgba(255,255,255,0.75);text-decoration:none;font-weight:600;transition:color 0.15s}
@@ -49,24 +50,24 @@ nav{background:var(--navy);height:112px;display:flex;align-items:center;justify-
 .nav-links a.active{color:#fff}
 .nav-link{font-size:18px;color:rgba(255,255,255,0.75);text-decoration:none;font-weight:600;transition:color 0.15s}
 .nav-link:hover{color:#fff}
-.nav-cta{background:#fff;color:var(--blue);font-weight:700;font-size:15px;padding:10px 22px;border-radius:8px;text-decoration:none;transition:transform 0.15s}
+.nav-cta{background:#fff;color:var(--blue);font-weight:700;font-size:20px;padding:10px 22px;border-radius:8px;text-decoration:none;transition:transform 0.15s}
 .nav-cta:hover{transform:scale(1.03)}
 .nav-hamburger{display:none;background:none;border:none;color:#fff;font-size:24px;cursor:pointer;padding:4px;line-height:1}
 .mobile-menu{display:none;position:fixed;top:112px;left:0;right:0;background:var(--navy);padding:20px;z-index:99;flex-direction:column;gap:0;max-height:calc(100vh - 112px);overflow-y:auto}
 .mobile-menu.open{display:flex}
-.mobile-menu a{font-size:15px;color:#fff;text-decoration:none;font-weight:600;padding:10px 0;border-bottom:1px solid rgba(255,255,255,0.1)}
+.mobile-menu a{font-size:20px;color:#fff;text-decoration:none;font-weight:600;padding:10px 0;border-bottom:1px solid rgba(255,255,255,0.1)}
 .mobile-menu a:last-child{border-bottom:none}
 .mobile-menu .mobile-cta{display:block;background:#fff;color:var(--blue);font-weight:700;font-size:22px;padding:16px 24px;border-radius:14px;text-decoration:none;text-align:center;margin-top:12px;border-bottom:none}
 
 /* HERO */
 .blog-hero{background:var(--navy);padding:120px 5% 80px;text-align:center}
 .blog-hero h1{font-size:clamp(32px,5vw,52px);font-weight:800;color:#fff;line-height:1.15;margin-bottom:12px;letter-spacing:-1px}
-.blog-hero p{font-size:16px;color:rgba(255,255,255,0.65);max-width:520px;margin:0 auto 32px;line-height:1.6}
+.blog-hero p{font-size:22px;color:rgba(255,255,255,0.65);max-width:520px;margin:0 auto 32px;line-height:1.6}
 
 /* SEARCH */
 .search-wrap{max-width:480px;margin:0 auto;position:relative}
 .search-wrap i{position:absolute;left:16px;top:50%;transform:translateY(-50%);font-size:18px;color:#9CA3AF}
-.search-wrap input{width:100%;padding:14px 16px 14px 46px;border-radius:12px;border:1px solid rgba(255,255,255,0.15);background:rgba(255,255,255,0.08);color:#fff;font-size:15px;font-family:inherit;outline:none;transition:border 0.2s}
+.search-wrap input{width:100%;padding:14px 16px 14px 46px;border-radius:12px;border:1px solid rgba(255,255,255,0.15);background:rgba(255,255,255,0.08);color:#fff;font-size:20px;font-family:inherit;outline:none;transition:border 0.2s}
 .search-wrap input::placeholder{color:rgba(255,255,255,0.35)}
 .search-wrap input:focus{border-color:var(--blue);background:rgba(255,255,255,0.12)}
 
@@ -78,8 +79,8 @@ nav{background:var(--navy);height:112px;display:flex;align-items:center;justify-
 .post-card-img{width:100%;height:180px;object-fit:cover;display:block;background:var(--off)}
 .post-card-body{padding:20px 24px 24px;flex:1;display:flex;flex-direction:column}
 .post-tags{display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap}
-.post-tag{font-size:14px;font-weight:700;letter-spacing:0.5px;text-transform:uppercase;padding:3px 8px;border-radius:4px;background:#E6F1FB;color:#0468BE}
-.post-date{font-size:16px;color:#9CA3AF;font-weight:500;margin-bottom:6px}
+.post-tag{font-size:20px;font-weight:700;letter-spacing:0.5px;text-transform:uppercase;padding:3px 8px;border-radius:4px;background:#E6F1FB;color:#0468BE}
+.post-date{font-size:22px;color:#9CA3AF;font-weight:500;margin-bottom:6px}
 .post-card h3{font-size:24px;font-weight:800;color:#1a1a2e;line-height:1.3;margin-bottom:8px}
 .post-excerpt{font-size:18px;color:#6B7280;line-height:1.6;margin-bottom:12px;flex:1}
 .post-read{font-size:18px;font-weight:700;color:var(--blue);display:flex;align-items:center;gap:4px}
@@ -87,15 +88,15 @@ nav{background:var(--navy);height:112px;display:flex;align-items:center;justify-
 /* NO RESULTS */
 .no-results{text-align:center;padding:60px 20px;display:none}
 .no-results i{font-size:40px;color:#9CA3AF;margin-bottom:16px;display:block}
-.no-results p{font-size:16px;color:#6B7280}
+.no-results p{font-size:22px;color:#6B7280}
 
 /* FOOTER */
 footer{background:#000;padding:48px 5%}
 .footer-inner{max-width:1080px;margin:0 auto;display:grid;grid-template-columns:1fr auto auto auto;gap:40px;align-items:start}
 .footer-logo-wrap img{height:128px;width:auto;display:block;margin-bottom:6px}
 .footer-tagline{color:#fff;font-size:10.5px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;margin-top:3px;line-height:1;padding-left:1px;margin-bottom:8px}
-.footer-copy{font-size:16px;color:#555;margin-top:4px}
-.footer-links h4{font-size:14px;font-weight:700;color:#fff;margin-bottom:16px}
+.footer-copy{font-size:22px;color:#555;margin-top:4px}
+.footer-links h4{font-size:20px;font-weight:700;color:#fff;margin-bottom:16px}
 .footer-links ul{list-style:none;display:flex;flex-direction:column;gap:10px}
 .footer-links li a{font-size:18px;color:#aaa;text-decoration:none;transition:color 0.15s;font-weight:600}
 .footer-links li a:hover{color:#fff}
@@ -105,6 +106,8 @@ footer{background:#000;padding:48px 5%}
   .nav-inner{padding:0 16px}
   .nav-links,.nav-right{display:none}
   .nav-hamburger{display:block}
+  .nav-logo-wrap img{height:96px}
+  .nav-hamburger{font-size:32px;padding:8px}
   .blog-hero{padding:100px 20px 60px}
   .posts{padding:40px 20px 60px}
   .posts-grid{grid-template-columns:1fr}
@@ -174,7 +177,7 @@ footer{background:#000;padding:48px 5%}
         <div class="post-date">June 19, 2026 · 8 min read</div>
         <h3>How to Connect Any App to Dashello Using Zapier</h3>
         <div class="post-excerpt">Connect Dashello with 7,000+ apps via Zapier. Push metrics from Gmail, Typeform, Google Sheets, and more into your dashboard automatically.</div>
-        <div class="post-read">Read More <i class="ti ti-arrow-right" style="font-size:14px"></i></div>
+        <div class="post-read">Read More <i class="ti ti-arrow-right" style="font-size:20px"></i></div>
       </div>
     </a>
 
@@ -186,7 +189,7 @@ footer{background:#000;padding:48px 5%}
         <div class="post-date">June 30, 2026 · 7 min read</div>
         <h3>How to Connect Google Sheets to Dashello</h3>
         <div class="post-excerpt">Push metrics from any spreadsheet into Dashello. Three methods: Google Apps Script, Zapier, and Make  -  pick the one that fits your workflow.</div>
-        <div class="post-read">Read More <i class="ti ti-arrow-right" style="font-size:14px"></i></div>
+        <div class="post-read">Read More <i class="ti ti-arrow-right" style="font-size:20px"></i></div>
       </div>
     </a>
 
@@ -198,7 +201,7 @@ footer{background:#000;padding:48px 5%}
         <div class="post-date">June 30, 2026 · 6 min read</div>
         <h3>How to Connect QuickBooks to Dashello</h3>
         <div class="post-excerpt">Sync revenue, expenses, invoices, and profit from QuickBooks directly into your Dashello dashboard. Webhook setup in minutes.</div>
-        <div class="post-read">Read More <i class="ti ti-arrow-right" style="font-size:14px"></i></div>
+        <div class="post-read">Read More <i class="ti ti-arrow-right" style="font-size:20px"></i></div>
       </div>
     </a>
 
@@ -210,7 +213,7 @@ footer{background:#000;padding:48px 5%}
         <div class="post-date">June 30, 2026 · 6 min read</div>
         <h3>How to Connect Stripe to Dashello</h3>
         <div class="post-excerpt">Track every payment, subscription, charge, and invoice in real-time. Set up the Stripe webhook to flow payment data into your dashboard.</div>
-        <div class="post-read">Read More <i class="ti ti-arrow-right" style="font-size:14px"></i></div>
+        <div class="post-read">Read More <i class="ti ti-arrow-right" style="font-size:20px"></i></div>
       </div>
     </a>
 
@@ -222,7 +225,7 @@ footer{background:#000;padding:48px 5%}
         <div class="post-date">June 30, 2026 · 6 min read</div>
         <h3>How to Connect Make to Dashello</h3>
         <div class="post-excerpt">Build visual automated workflows with Make (Integromat). Use the HTTP module to push data from any connected app into Dashello.</div>
-        <div class="post-read">Read More <i class="ti ti-arrow-right" style="font-size:14px"></i></div>
+        <div class="post-read">Read More <i class="ti ti-arrow-right" style="font-size:20px"></i></div>
       </div>
     </a>
 
@@ -234,7 +237,7 @@ footer{background:#000;padding:48px 5%}
         <div class="post-date">June 30, 2026 · 7 min read</div>
         <h3>How to Connect JobTread to Dashello</h3>
         <div class="post-excerpt">Track construction project budgets, job costs, change orders, and invoices. Connect JobTread via Zapier to bring project metrics into Dashello.</div>
-        <div class="post-read">Read More <i class="ti ti-arrow-right" style="font-size:14px"></i></div>
+        <div class="post-read">Read More <i class="ti ti-arrow-right" style="font-size:20px"></i></div>
       </div>
     </a>
   </div>
