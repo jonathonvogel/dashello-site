@@ -20,19 +20,21 @@
 :root{--blue:#0584EC;--blue-dark:#0468BE;--navy:#0F172A;--off:#F4F8FF}
 body{font-family:'Plus Jakarta Sans',sans-serif;background:#fff;color:#1a1a2e;overflow-x:hidden}
 .section-tag-white{display:inline-block;background:rgba(255,255,255,0.15);color:#fff;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:5px 12px;border-radius:6px;margin-bottom:16px}
-nav{background:transparent;padding:0 5%;height:112px;display:flex;align-items:center;justify-content:space-between;position:absolute;top:0;left:0;right:0;z-index:100}
+nav{background:transparent;height:112px;display:flex;align-items:center;justify-content:center;position:absolute;top:0;left:0;right:0;z-index:100}
+.nav-inner{max-width:1080px;width:100%;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:0 20px}
 .nav-logo-wrap{display:flex;flex-direction:column;gap:2px}
 .nav-logo-wrap img{height:128px;width:auto}
 .nav-right{display:flex;align-items:center;gap:16px}
 .nav-link{font-size:13px;color:rgba(255,255,255,0.8);text-decoration:none;font-weight:600;transition:color 0.15s}
 .nav-link:hover{color:#fff}
-.nav-cta{background:#fff;color:var(--blue);font-weight:700;font-size:20px;padding:20px 44px;border-radius:14px;text-decoration:none;transition:transform 0.15s}
+.nav-cta{background:#fff;color:var(--blue);font-weight:700;font-size:15px;padding:10px 22px;border-radius:8px;text-decoration:none;transition:transform 0.15s}
 .nav-cta:hover{transform:scale(1.03)}
 .nav-hamburger{display:none;background:none;border:none;color:#fff;font-size:24px;cursor:pointer;padding:4px;line-height:1}
 .mobile-menu{display:none;position:fixed;top:112px;left:0;right:0;background:var(--navy);padding:20px;z-index:99;flex-direction:column;gap:0}
 .mobile-menu.open{display:flex}
 .mobile-menu a{font-size:15px;color:#fff;text-decoration:none;font-weight:600;padding:10px 0;border-bottom:1px solid rgba(255,255,255,0.1)}
 .mobile-menu a:last-child{border-bottom:none}
+.mobile-menu .mobile-cta{display:inline-block;background:#fff;color:var(--blue);font-weight:700;font-size:22px;padding:24px 56px;border-radius:16px;text-decoration:none;text-align:center;margin-top:8px;border-bottom:none}
 .hero{background:var(--blue);padding:120px 5% 80px;overflow:hidden;position:relative;text-align:center}
 .hero-inner{max-width:720px;margin:0 auto;position:relative;z-index:1}
 .hero h1{font-size:clamp(36px,5vw,56px);font-weight:800;color:#fff;line-height:1.12;margin-bottom:16px;letter-spacing:-1px}
@@ -78,14 +80,14 @@ footer{background:#000;padding:48px 5%}
 .footer-links ul{list-style:none;display:flex;flex-direction:column;gap:10px}
 .footer-links li a{font-size:13px;color:#aaa;text-decoration:none;transition:color 0.15s;font-weight:600}
 .footer-links li a:hover{color:#fff}
-@media(max-width:768px){
-  nav{padding:0 20px}
+@media(max-width:1024px){
+  .nav-inner{padding:0 16px}
   .nav-right{display:none}
   .nav-hamburger{display:block}
   .hero{padding:100px 20px 60px}
   .roi-section{padding:40px 20px 60px}
   .plan-cards{grid-template-columns:1fr}
-  .footer-inner{grid-template-columns:1fr}
+  .footer-inner{grid-template-columns:1fr;text-align:left}
   .cta-section{padding:60px 20px}
 }
 </style>
@@ -93,6 +95,7 @@ footer{background:#000;padding:48px 5%}
 <body>
 
 <nav>
+<div class="nav-inner">
 <a href="../index.html" style="text-decoration:none">
   <div class="nav-logo-wrap">
     <img src="../images/Beta Dark.png" alt="Dashello" style="height:128px;width:auto;display:block">
@@ -106,11 +109,12 @@ footer{background:#000;padding:48px 5%}
 <button class="nav-hamburger" onclick="document.getElementById('mobileMenu').classList.toggle('open')" aria-label="Menu">
   <i class="ti ti-menu-2"></i>
 </button>
+</div>
 </nav>
 <div class="mobile-menu" id="mobileMenu">
   <a href="index.html">ROI Calculator</a>
   <a href="https://app.dashello.co">Log in</a>
-  <a href="../pricing/index.html">Try For Free</a>
+  <a href="../pricing/index.html" class="mobile-cta">Try For Free</a>
 </div>
 
 <section class="hero">
