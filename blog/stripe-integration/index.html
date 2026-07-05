@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>How to Connect Stripe to Dashello — Dashello Blog</title>
+<title>How to Connect Stripe to Dashello  -  Dashello Blog</title>
 <meta name="description" content="Connect Stripe to Dashello and automatically track payments, subscriptions, charges, and revenue. Step-by-step webhook setup guide for your business dashboard.">
 <link rel="canonical" href="https://dashello.co/blog/stripe-integration/">
 <meta property="og:title" content="How to Connect Stripe to Dashello">
@@ -108,8 +108,8 @@ nav{background:var(--navy);padding:0 5%;height:72px;display:flex;align-items:cen
 .cta-btn{display:inline-flex;align-items:center;gap:8px;background:#fff;color:var(--blue);font-weight:700;font-size:15px;padding:14px 32px;border-radius:10px;text-decoration:none;transition:transform 0.15s}
 .cta-btn:hover{transform:translateY(-2px)}
 footer{background:#000;padding:48px 5%}
-.footer-inner{max-width:1080px;margin:0 auto;display:grid;grid-template-columns:1fr auto auto;gap:40px;align-items:start}
-.footer-logo-wrap img{height:96px;width:auto;display:block;margin-bottom:6px}
+.footer-inner{max-width:1080px;margin:0 auto;display:grid;grid-template-columns:1fr auto auto auto;gap:40px;align-items:start}
+.footer-logo-wrap img{height:128px;width:auto;display:block;margin-bottom:6px}
 .footer-tagline{color:#fff;font-size:10.5px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;margin-top:3px;line-height:1;padding-left:1px;margin-bottom:8px}
 .footer-copy{font-size:12px;color:#555;margin-top:4px}
 .footer-links h4{font-size:14px;font-weight:700;color:#fff;margin-bottom:16px}
@@ -164,11 +164,11 @@ footer{background:#000;padding:48px 5%}
   <img class="article-img" src="https://images.unsplash.com/photo-1563013544-824ae1b704d3?w=1200&q=80&fit=crop" alt="Stripe payment dashboard" loading="eager">
 
   <div class="article-content">
-    <p><strong>Stripe processes billions in payments every year.</strong> With the Dashello Stripe integration, you can track every payment, subscription, invoice, and charge in real-time — all from your business dashboard. This guide walks you through setting up the Stripe webhook so payment data flows into Dashello automatically.</p>
+    <p><strong>Stripe processes billions in payments every year.</strong> With the Dashello Stripe integration, you can track every payment, subscription, invoice, and charge in real-time  -  all from your business dashboard. This guide walks you through setting up the Stripe webhook so payment data flows into Dashello automatically.</p>
 
     <h2>What You'll Need</h2>
     <ul>
-      <li>A <strong>Dashello account</strong> — <a href="https://app.dashello.co" style="color:var(--blue);font-weight:600">sign up free</a></li>
+      <li>A <strong>Dashello account</strong>  -  <a href="https://app.dashello.co" style="color:var(--blue);font-weight:600">sign up free</a></li>
       <li>A <strong>Stripe account</strong> with admin access</li>
     </ul>
 
@@ -176,7 +176,7 @@ footer{background:#000;padding:48px 5%}
     <p>Stripe is an online payment processing platform used by millions of businesses to accept payments, manage subscriptions, handle invoicing, and track revenue. Stripe handles everything from one-time credit card transactions to complex recurring billing.</p>
 
     <h2>Why Connect Stripe to Dashello?</h2>
-    <p>Your Stripe dashboard shows individual transactions. Dashello shows you the big picture. By connecting Stripe to your Dashello dashboard, you can track revenue, monitor failed payments, watch subscription churn, and see every charge alongside your other business metrics — all in one place.</p>
+    <p>Your Stripe dashboard shows individual transactions. Dashello shows you the big picture. By connecting Stripe to your Dashello dashboard, you can track revenue, monitor failed payments, watch subscription churn, and see every charge alongside your other business metrics  -  all in one place.</p>
 
     <table>
       <thead><tr><th>Stripe Event</th><th>Dashello Metric</th><th>What It Tracks</th></tr></thead>
@@ -198,7 +198,7 @@ footer{background:#000;padding:48px 5%}
 
     <div class="step-card">
       <div class="step-head"><div class="step-num">2</div><div class="step-title">Copy your connector ID</div></div>
-      <p>From your connector settings page in Dashello, copy the <strong>connector ID</strong>. You'll paste it into your Stripe webhook URL. The URL format is: <code>https://dashello.co/api/webhook/stripe?connector_id=your_id</code>. Keep this URL handy — you'll paste it into Stripe next.</p>
+      <p>From your connector settings page in Dashello, copy the <strong>connector ID</strong>. You'll paste it into your Stripe webhook URL. The URL format is: <code>https://dashello.co/api/webhook/stripe?connector_id=your_id</code>. Keep this URL handy  -  you'll paste it into Stripe next.</p>
     </div>
 
     <div class="step-card">
@@ -215,7 +215,7 @@ footer{background:#000;padding:48px 5%}
 
     <div class="step-card">
       <div class="step-head"><div class="step-num">5</div><div class="step-title">Test and verify</div></div>
-      <p>Stripe provides a <strong>Send test webhook</strong> button. Send a test event and check your Dashello dashboard — the data should appear in your mapped metric boxes. If data doesn't appear, check your inbox for unmapped events. Once verified, your Stripe webhook is live and data will flow automatically with every new payment event.</p>
+      <p>Stripe provides a <strong>Send test webhook</strong> button. Send a test event and check your Dashello dashboard  -  the data should appear in your mapped metric boxes. If data doesn't appear, check your inbox for unmapped events. Once verified, your Stripe webhook is live and data will flow automatically with every new payment event.</p>
     </div>
 
     <h2>Troubleshooting</h2>
@@ -237,7 +237,7 @@ footer{background:#000;padding:48px 5%}
     <div>
       <a href="../../index.html" style="text-decoration:none">
         <div class="footer-logo-wrap">
-          <img src="../../images/Beta Dark.png" alt="Dashello" style="height:96px;width:auto;display:block;margin-bottom:6px">
+          <img src="../../images/Beta Dark.png" alt="Dashello" style="height:128px;width:auto;display:block;margin-bottom:6px">
         </div>
       </a>
       <div class="footer-copy" id="footer-copy"></div>
@@ -246,15 +246,8 @@ footer{background:#000;padding:48px 5%}
       <h4>Company</h4>
       <ul>
         <li><a href="../../about.html">About</a></li>
-        <li><a href="../index.html">Blog</a></li>
         <li><a href="../../contact.html">Contact</a></li>
         <li><a href="../../jobs.html">Jobs</a></li>
-        <li><a href="../../pricing/index.html">Pricing</a></li>
-        <li><a href="../../features/index.html">Features</a></li>
-        <li><a href="../../integrations.html">Integrations</a></li>
-        <li><a href="../../roi/index.html">ROI Calculator</a></li>
-        <li><a href="https://app.dashello.co/templates">Templates</a></li>
-        <li><a href="https://app.dashello.co/dev">Documentation</a></li>
         <li><a href="../../privacy.html">Privacy &amp; Security</a></li>
       </ul>
     </div>
@@ -267,6 +260,17 @@ footer{background:#000;padding:48px 5%}
         <li><a href="../quickbooks-integration/">QuickBooks</a></li>
         <li><a href="../stripe-integration/">Stripe</a></li>
         <li><a href="../zapier-integration/">Zapier</a></li>
+      </ul>
+    </div>
+    <div class="footer-links">
+      <h4>Resources</h4>
+      <ul>
+        <li><a href="../index.html">Blog</a></li>
+        <li><a href="../../features/index.html">Features</a></li>
+        <li><a href="../../integrations.html">Integrations</a></li>
+        <li><a href="../../roi/index.html">ROI Calculator</a></li>
+        <li><a href="https://app.dashello.co/templates">Templates</a></li>
+        <li><a href="https://app.dashello.co/dev">Documentation</a></li>
       </ul>
     </div>
   </div>

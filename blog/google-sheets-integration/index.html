@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>How to Connect Google Sheets to Dashello — Dashello Blog</title>
-<meta name="description" content="Connect Google Sheets to Dashello and push metrics from any spreadsheet into your dashboard. Google Apps Script, Zapier, or Make — three methods to automate your data.">
+<title>How to Connect Google Sheets to Dashello  -  Dashello Blog</title>
+<meta name="description" content="Connect Google Sheets to Dashello and push metrics from any spreadsheet into your dashboard. Google Apps Script, Zapier, or Make  -  three methods to automate your data.">
 <link rel="canonical" href="https://dashello.co/blog/google-sheets-integration/">
 <meta property="og:title" content="How to Connect Google Sheets to Dashello">
-<meta property="og:description" content="Connect Google Sheets to Dashello and push metrics from any spreadsheet into your dashboard. Google Apps Script, Zapier, or Make — three methods to automate.">
+<meta property="og:description" content="Connect Google Sheets to Dashello and push metrics from any spreadsheet into your dashboard. Google Apps Script, Zapier, or Make  -  three methods to automate.">
 <meta property="og:url" content="https://dashello.co/blog/google-sheets-integration/">
 <meta property="og:type" content="article">
 <meta property="og:image" content="https://images.unsplash.com/photo-1551836022-d5d88e9218df?w=1200&q=80&fit=crop">
@@ -107,8 +107,8 @@ nav{background:var(--navy);padding:0 5%;height:72px;display:flex;align-items:cen
 .cta-btn{display:inline-flex;align-items:center;gap:8px;background:#fff;color:var(--blue);font-weight:700;font-size:15px;padding:14px 32px;border-radius:10px;text-decoration:none;transition:transform 0.15s}
 .cta-btn:hover{transform:translateY(-2px)}
 footer{background:#000;padding:48px 5%}
-.footer-inner{max-width:1080px;margin:0 auto;display:grid;grid-template-columns:1fr auto auto;gap:40px;align-items:start}
-.footer-logo-wrap img{height:96px;width:auto;display:block;margin-bottom:6px}
+.footer-inner{max-width:1080px;margin:0 auto;display:grid;grid-template-columns:1fr auto auto auto;gap:40px;align-items:start}
+.footer-logo-wrap img{height:128px;width:auto;display:block;margin-bottom:6px}
 .footer-tagline{color:#fff;font-size:10.5px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;margin-top:3px;line-height:1;padding-left:1px;margin-bottom:8px}
 .footer-copy{font-size:12px;color:#555;margin-top:4px}
 .footer-links h4{font-size:14px;font-weight:700;color:#fff;margin-bottom:16px}
@@ -167,13 +167,13 @@ footer{background:#000;padding:48px 5%}
 
     <h2>What You'll Need</h2>
     <ul>
-      <li>A <strong>Dashello account</strong> — <a href="https://app.dashello.co" style="color:var(--blue);font-weight:600">sign up free</a></li>
+      <li>A <strong>Dashello account</strong>  -  <a href="https://app.dashello.co" style="color:var(--blue);font-weight:600">sign up free</a></li>
       <li>A <strong>Google account</strong> with access to Google Sheets</li>
       <li>Your <strong>Dashello API key</strong> (from Settings → API Keys)</li>
     </ul>
 
     <h2>Why Connect Google Sheets to Dashello?</h2>
-    <p>Many business owners already track their metrics in Google Sheets — weekly revenue, new leads, project hours, inventory levels. Connecting Sheets to Dashello means those numbers automatically show up in your dashboard alongside data from every other tool. No copy-paste, no double entry, no missed updates.</p>
+    <p>Many business owners already track their metrics in Google Sheets  -  weekly revenue, new leads, project hours, inventory levels. Connecting Sheets to Dashello means those numbers automatically show up in your dashboard alongside data from every other tool. No copy-paste, no double entry, no missed updates.</p>
 
     <table>
       <thead><tr><th>Sheet Data</th><th>Dashello Metric</th><th>Update Method</th></tr></thead>
@@ -191,7 +191,7 @@ footer{background:#000;padding:48px 5%}
 
     <div class="step-card">
       <div class="step-head"><div class="step-num">1</div><div class="step-title">Get your Dashello API key</div></div>
-      <p>Go to Dashello <strong>Settings → API Keys</strong> and generate a new key. Copy the key — it starts with <code>dash_</code>.</p>
+      <p>Go to Dashello <strong>Settings → API Keys</strong> and generate a new key. Copy the key  -  it starts with <code>dash_</code>.</p>
     </div>
 
     <div class="step-card">
@@ -261,7 +261,7 @@ footer{background:#000;padding:48px 5%}
     <div>
       <a href="../../index.html" style="text-decoration:none">
         <div class="footer-logo-wrap">
-          <img src="../../images/Beta Dark.png" alt="Dashello" style="height:96px;width:auto;display:block;margin-bottom:6px">
+          <img src="../../images/Beta Dark.png" alt="Dashello" style="height:128px;width:auto;display:block;margin-bottom:6px">
         </div>
       </a>
       <div class="footer-copy" id="footer-copy"></div>
@@ -270,15 +270,8 @@ footer{background:#000;padding:48px 5%}
       <h4>Company</h4>
       <ul>
         <li><a href="../../about.html">About</a></li>
-        <li><a href="../index.html">Blog</a></li>
         <li><a href="../../contact.html">Contact</a></li>
         <li><a href="../../jobs.html">Jobs</a></li>
-        <li><a href="../../pricing/index.html">Pricing</a></li>
-        <li><a href="../../features/index.html">Features</a></li>
-        <li><a href="../../integrations.html">Integrations</a></li>
-        <li><a href="../../roi/index.html">ROI Calculator</a></li>
-        <li><a href="https://app.dashello.co/templates">Templates</a></li>
-        <li><a href="https://app.dashello.co/dev">Documentation</a></li>
         <li><a href="../../privacy.html">Privacy &amp; Security</a></li>
       </ul>
     </div>
@@ -291,6 +284,17 @@ footer{background:#000;padding:48px 5%}
         <li><a href="../quickbooks-integration/">QuickBooks</a></li>
         <li><a href="../stripe-integration/">Stripe</a></li>
         <li><a href="../zapier-integration/">Zapier</a></li>
+      </ul>
+    </div>
+    <div class="footer-links">
+      <h4>Resources</h4>
+      <ul>
+        <li><a href="../index.html">Blog</a></li>
+        <li><a href="../../features/index.html">Features</a></li>
+        <li><a href="../../integrations.html">Integrations</a></li>
+        <li><a href="../../roi/index.html">ROI Calculator</a></li>
+        <li><a href="https://app.dashello.co/templates">Templates</a></li>
+        <li><a href="https://app.dashello.co/dev">Documentation</a></li>
       </ul>
     </div>
   </div>

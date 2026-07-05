@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>API Documentation — Dashello</title>
+<title>API Documentation  -  Dashello</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
@@ -25,7 +25,7 @@ body{font-family:'Plus Jakarta Sans',sans-serif;background:#fff;color:#1a1a2e;ov
 /* ---- NAV (same as other pages) ---- */
 nav{background:var(--navy);padding:0 5%;height:112px;display:flex;align-items:center;justify-content:space-between;position:fixed;top:0;left:0;right:0;z-index:100}
 .nav-logo-wrap{display:flex;flex-direction:column;gap:2px}
-.nav-logo-wrap img{height:96px;width:auto}
+.nav-logo-wrap img{height:128px;width:auto}
 .nav-right{display:flex;align-items:center;gap:16px}
 .nav-link{font-size:13px;color:rgba(255,255,255,0.75);text-decoration:none;font-weight:600;transition:color 0.15s}
 .nav-link:hover{color:#fff}
@@ -91,7 +91,7 @@ nav{background:var(--navy);padding:0 5%;height:112px;display:flex;align-items:ce
 <nav>
 <a href="../index.html" style="text-decoration:none">
   <div class="nav-logo-wrap">
-    <img src="../images/Beta Dark.png" alt="Dashello" style="height:96px;width:auto;display:block">
+    <img src="../images/Beta Dark.png" alt="Dashello" style="height:128px;width:auto;display:block">
   </div>
 </a>
 <div class="nav-right">
@@ -139,7 +139,7 @@ nav{background:var(--navy);padding:0 5%;height:112px;display:flex;align-items:ce
 
     <div class="doc-section" id="overview">
       <h1>Dashello API</h1>
-      <p>Push any data into your Dashello dashboard — numbers, tasks, events, or complex objects. Every connected app is inbound-only. Dashello never pushes your data outward.</p>
+      <p>Push any data into your Dashello dashboard  -  numbers, tasks, events, or complex objects. Every connected app is inbound-only. Dashello never pushes your data outward.</p>
     </div>
 
     <div class="doc-section" id="authentication">
@@ -180,7 +180,7 @@ curl https://dashello.co/api/ingest/metric \
     <div class="doc-section" id="ingest-metric">
       <h2>POST /ingest/metric</h2>
       <p><span class="endpoint-tag tag-post">POST</span><span class="endpoint-url">https://dashello.co/api/ingest/metric</span></p>
-      <p>Push a single numerical value into a specific metric on your dashboard. This is the most common endpoint — use it for revenue, leads, costs, or any single number.</p>
+      <p>Push a single numerical value into a specific metric on your dashboard. This is the most common endpoint  -  use it for revenue, leads, costs, or any single number.</p>
       <h3>Request body</h3>
       <table>
         <tr><th>Field</th><th>Type</th><th>Description</th></tr>
@@ -201,14 +201,14 @@ curl https://dashello.co/api/ingest/metric \
     "timestamp": "2026-05-20T12:00:00Z",
     "metadata": { "currency": "USD" }
   }'</span></code></div>
-      <h3>Response — success</h3>
+      <h3>Response  -  success</h3>
       <div class="code-block"><code>{
   <span class="string">"ok"</span>: true,
   <span class="string">"metric_id"</span>: <span class="string">"m_abc123"</span>,
   <span class="string">"previous_value"</span>: <span class="string">"$119,000.00"</span>,
   <span class="string">"new_value"</span>: <span class="string">"$123,456.78"</span>
 }</code></div>
-      <h3>Response — no matching metric (inboxed)</h3>
+      <h3>Response  -  no matching metric (inboxed)</h3>
       <div class="code-block"><code>{
   <span class="string">"ok"</span>: true,
   <span class="string">"inboxed"</span>: true,
@@ -304,11 +304,11 @@ curl https://dashello.co/api/ingest/metric \
 
     <div class="doc-section" id="quickbooks">
       <h2>QuickBooks Integration</h2>
-      <p>Connect QuickBooks to automatically sync your accounting data — revenue, expenses, invoices, and profit — directly into your Dashello dashboard.</p>
-      <div class="step-row"><span class="step-num">1</span> <strong>Create a source connector</strong> — In Dashello Settings → Integrations, click "Add New App" and select QuickBooks. Give it a name and save.</div>
-      <div class="step-row"><span class="step-num">2</span> <strong>Map your fields</strong> — Tell Dashello which QuickBooks fields go to which metric boxes. For example: "TotalIncome" → "Monthly Revenue", "TotalExpenses" → "Operating Costs".</div>
-      <div class="step-row"><span class="step-num">3</span> <strong>Set up the webhook</strong> — In QuickBooks, go to Settings → Webhooks and enter: <code style="background:var(--off);padding:2px 6px;border-radius:4px;font-size:12px">https://dashello.co/api/webhook/quickbooks?connector_id=your_connector_id</code></div>
-      <div class="step-row"><span class="step-num">4</span> <strong>Done</strong> — QuickBooks will now push data to Dashello automatically. You'll see it update in real-time on your dashboard.</div>
+      <p>Connect QuickBooks to automatically sync your accounting data  -  revenue, expenses, invoices, and profit  -  directly into your Dashello dashboard.</p>
+      <div class="step-row"><span class="step-num">1</span> <strong>Create a source connector</strong>  -  In Dashello Settings → Integrations, click "Add New App" and select QuickBooks. Give it a name and save.</div>
+      <div class="step-row"><span class="step-num">2</span> <strong>Map your fields</strong>  -  Tell Dashello which QuickBooks fields go to which metric boxes. For example: "TotalIncome" → "Monthly Revenue", "TotalExpenses" → "Operating Costs".</div>
+      <div class="step-row"><span class="step-num">3</span> <strong>Set up the webhook</strong>  -  In QuickBooks, go to Settings → Webhooks and enter: <code style="background:var(--off);padding:2px 6px;border-radius:4px;font-size:12px">https://dashello.co/api/webhook/quickbooks?connector_id=your_connector_id</code></div>
+      <div class="step-row"><span class="step-num">4</span> <strong>Done</strong>  -  QuickBooks will now push data to Dashello automatically. You'll see it update in real-time on your dashboard.</div>
       <p>Alternatively, use the direct API approach:</p>
       <div class="code-block"><code>curl https://dashello.co/api/ingest/metric \
   -X POST \
@@ -338,7 +338,7 @@ curl https://dashello.co/api/ingest/metric \
 
     <div class="doc-section" id="hubspot">
       <h2>HubSpot Integration</h2>
-      <p>Sync CRM activity — new contacts, deals, meetings, and pipeline changes — to your Dashello dashboard.</p>
+      <p>Sync CRM activity  -  new contacts, deals, meetings, and pipeline changes  -  to your Dashello dashboard.</p>
       <table>
         <tr><th>Event</th><th>Metric</th></tr>
         <tr><td><code>contact.creation</code></td><td>New Contact (1)</td></tr>
@@ -354,10 +354,10 @@ curl https://dashello.co/api/ingest/metric \
       <h2>Zapier / Make Integration</h2>
       <p>Use Zapier or Make (formerly Integromat) to connect Dashello with thousands of apps. There's no Dashello-specific Zap yet, but you can use the <strong>Webhooks by Zapier</strong> or <strong>HTTP</strong> module in Make.</p>
       <h3>Zapier</h3>
-      <div class="step-row"><span class="step-num">1</span> <strong>Create a Zap</strong> — Choose your trigger app (e.g. Gmail, Typeform, Google Sheets).</div>
-      <div class="step-row"><span class="step-num">2</span> <strong>Add "Webhooks by Zapier" action</strong> — Select "POST" as the action event.</div>
-      <div class="step-row"><span class="step-num">3</span> <strong>Configure</strong> — URL: <code style="background:var(--off);padding:2px 6px;border-radius:4px;font-size:12px">https://dashello.co/api/ingest/metric</code> — Method: POST — Headers: <code style="background:var(--off);padding:2px 6px;border-radius:4px;font-size:12px">Authorization: Bearer dash_your_api_key</code> — Data: JSON body with metric and value.</div>
-      <div class="step-row"><span class="step-num">4</span> <strong>Test & publish</strong> — Run a test and turn on your Zap.</div>
+      <div class="step-row"><span class="step-num">1</span> <strong>Create a Zap</strong>  -  Choose your trigger app (e.g. Gmail, Typeform, Google Sheets).</div>
+      <div class="step-row"><span class="step-num">2</span> <strong>Add "Webhooks by Zapier" action</strong>  -  Select "POST" as the action event.</div>
+      <div class="step-row"><span class="step-num">3</span> <strong>Configure</strong>  -  URL: <code style="background:var(--off);padding:2px 6px;border-radius:4px;font-size:12px">https://dashello.co/api/ingest/metric</code>  -  Method: POST  -  Headers: <code style="background:var(--off);padding:2px 6px;border-radius:4px;font-size:12px">Authorization: Bearer dash_your_api_key</code>  -  Data: JSON body with metric and value.</div>
+      <div class="step-row"><span class="step-num">4</span> <strong>Test & publish</strong>  -  Run a test and turn on your Zap.</div>
       <h3>Make (Integromat)</h3>
       <p>Use the <strong>HTTP</strong> module → "Make a request" with the same configuration as above.</p>
       <div class="code-block"><code>URL: https://dashello.co/api/ingest/metric
@@ -386,7 +386,7 @@ Body:
 
     <div class="doc-section" id="sdks">
       <h2>SDK Examples</h2>
-      <p>No SDK is required — just HTTP. But here are ready-to-use snippets for common languages:</p>
+      <p>No SDK is required  -  just HTTP. But here are ready-to-use snippets for common languages:</p>
 
       <h3>Node.js</h3>
       <div class="code-block"><code><span class="keyword">const</span> API_KEY = <span class="string">"dash_your_api_key"</span>;
@@ -441,7 +441,7 @@ result = <span class="method">push_metric</span>(<span class="string">"leads"</s
 }</code></div>
 
       <p>Need help integrating? We're happy to walk through it with you.</p>
-      <p><a href="mailto:hello@dashello.co" style="color:var(--blue);font-weight:600;text-decoration:underline">Contact — hello@dashello.co</a></p>
+      <p><a href="mailto:hello@dashello.co" style="color:var(--blue);font-weight:600;text-decoration:underline">Contact  -  hello@dashello.co</a></p>
     </div>
 
   </main>
@@ -463,7 +463,7 @@ document.querySelectorAll('.doc-sidebar a').forEach(function(link) {
     <div>
       <a href="../index.html" style="text-decoration:none">
         <div class="footer-logo-wrap">
-          <img src="../images/Beta Dark.png" alt="Dashello" style="height:96px;width:auto;display:block;margin-bottom:6px">
+          <img src="../images/Beta Dark.png" alt="Dashello" style="height:128px;width:auto;display:block;margin-bottom:6px">
         </div>
       </a>
       <div class="footer-copy" id="footer-copy"></div>
@@ -472,15 +472,8 @@ document.querySelectorAll('.doc-sidebar a').forEach(function(link) {
       <h4>Company</h4>
       <ul>
         <li><a href="../about.html">About</a></li>
-        <li><a href="../blog/index.html">Blog</a></li>
         <li><a href="../contact.html">Contact</a></li>
         <li><a href="../jobs.html">Jobs</a></li>
-        <li><a href="../pricing/index.html">Pricing</a></li>
-        <li><a href="../features/index.html">Features</a></li>
-        <li><a href="../integrations.html">Integrations</a></li>
-        <li><a href="../roi/index.html">ROI Calculator</a></li>
-        <li><a href="https://app.dashello.co/templates">Templates</a></li>
-        <li><a href="https://app.dashello.co/dev">Documentation</a></li>
         <li><a href="../privacy.html">Privacy &amp; Security</a></li>
       </ul>
     </div>
@@ -493,6 +486,17 @@ document.querySelectorAll('.doc-sidebar a').forEach(function(link) {
         <li><a href="../blog/quickbooks-integration/">QuickBooks</a></li>
         <li><a href="../blog/stripe-integration/">Stripe</a></li>
         <li><a href="../blog/zapier-integration/">Zapier</a></li>
+      </ul>
+    </div>
+    <div class="footer-links">
+      <h4>Resources</h4>
+      <ul>
+        <li><a href="../blog/index.html">Blog</a></li>
+        <li><a href="../features/index.html">Features</a></li>
+        <li><a href="../integrations.html">Integrations</a></li>
+        <li><a href="../roi/index.html">ROI Calculator</a></li>
+        <li><a href="https://app.dashello.co/templates">Templates</a></li>
+        <li><a href="https://app.dashello.co/dev">Documentation</a></li>
       </ul>
     </div>
   </div>
