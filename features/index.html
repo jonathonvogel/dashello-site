@@ -95,7 +95,7 @@ nav{background:transparent;height:112px;display:flex;align-items:center;justify-
 .feat-card-tag.core{background:#E6F1FB;color:#0468BE}
 .feat-card-tag.ai{background:#F0FDF4;color:#059669}
 .feat-card-tag.integration{background:#FFF7ED;color:#D97706}
-.feat-card-tag.security{background:#DCFCE7;color:#059669}
+.feat-card-tag.security{background:#E6F1FB;color:#0468BE}
 .feat-card-tag.decision{background:#F5F3FF;color:#7C3AED}
 
 /* ---- NO RESULTS ---- */
@@ -349,6 +349,7 @@ footer{background:#000;padding:48px 5%}
   .airplane-inner,.problem-inner,.who-inner{grid-template-columns:1fr}
   .airplane-img{order:2}
   .airplane-text{order:1}
+  .concepts-grid{grid-template-columns:1fr!important}
   .sec-pillars,.sec-feat-grid,.ds-not-grid,.ds-journey-wrap,.ds-quote-grid,.ds-compare,.ds-method-steps,.ds-unique-grid,.ds-flow-note,.ds-phrases,.airplane-grid{grid-template-columns:1fr}
   .ds-yes-card{grid-template-columns:1fr;gap:14px}
   .ds-col-dec::before{font-size:9px;padding:3px 10px}
@@ -417,7 +418,7 @@ footer{background:#000;padding:48px 5%}
       <p style="font-size:15px;color:rgba(255,255,255,0.7);line-height:1.75;max-width:600px;margin:0 auto">These are the ideas that make Dashello different. Every other tool shows you data and stops there. Dashello helps you decide what to do next.</p>
     </div>
 
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:8px">
+      <div class="concepts-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:8px">
         <a href="plane.html" style="text-decoration:none;color:inherit;display:block;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.1);border-radius:20px;padding:32px 28px;transition:transform 0.2s" onmouseover="this.style.transform='translateY(-4px)'" onmouseout="this.style.transform=''">
           <div style="width:48px;height:48px;background:rgba(5,132,236,0.2);border-radius:12px;display:flex;align-items:center;justify-content:center;margin-bottom:16px">
             <i class="ti ti-plane" style="font-size:22px;color:#60B4F8"></i>
@@ -963,9 +964,8 @@ footer{background:#000;padding:48px 5%}
         <li><a href="../blog/index.html">Blog</a></li>
         <li><a href="index.html">Features</a></li>
         <li><a href="../integrations.html">Integrations</a></li>
-        <li><a href="../roi/index.html">ROI Calculator</a></li>
         <li><a href="https://app.dashello.co/templates">Templates</a></li>
-        <li><a href="https://app.dashello.co/dev">Documentation</a></li>
+        <li><a href="../dev/index.html">Documentation</a></li>
       </ul>
     </div>
   </div>
