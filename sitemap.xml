@@ -46,6 +46,11 @@
     <priority>0.85</priority>
   </url>
   <url>
+    <loc>https://dashello.co/blog/claude-integration/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
     <loc>https://dashello.co/blog/jobtread-integration/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
