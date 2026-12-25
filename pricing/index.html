@@ -52,7 +52,18 @@ nav{background:transparent;height:112px;display:flex;align-items:center;justify-
 
 /* ---- PRICING TABLE ---- */
 .pricing-section{padding:60px 5% 80px}
-.pricing-section stripe-pricing-table{display:block}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;max-width:760px;margin:0 auto;text-align:left}
+.plan{display:flex;flex-direction:column;background:#fff;border:1px solid #E2E8F0;border-radius:16px;padding:28px;color:#1a1a2e}
+.plan-main{border:2px solid #0584EC}
+.plan h3{font-size:18px;font-weight:700;margin:0}
+.plan-price{font-size:38px;font-weight:800;letter-spacing:-1px;margin:10px 0 18px;line-height:1.1}
+.plan-price span{font-size:14px;font-weight:600;color:#555;letter-spacing:0}
+.plan-btn{display:block;text-align:center;font-size:15px;font-weight:700;padding:13px 20px;border-radius:8px;text-decoration:none;background:#EAF4FE;color:#0468BE}
+.plan-main .plan-btn{background:#0584EC;color:#fff}
+.plan-btn:hover{opacity:0.9}
+.plan ul{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:10px}
+.plan li{font-size:14px;line-height:1.5;color:#555;display:flex;gap:8px}
+.plan li::before{content:'\2713';color:#0584EC;font-weight:700}
 
 /* ---- FOOTER ---- */
 footer{background:#000;padding:48px 5%}
@@ -126,10 +137,31 @@ footer{background:#000;padding:48px 5%}
      PRICING TABLE
      ============================================================ -->
 <section class="pricing-section">
-  <script async src="https://js.stripe.com/v3/pricing-table.js"></script>
-  <stripe-pricing-table pricing-table-id="prctbl_1To1yRH8Cx0ytOxIDzSTgIpK"
-  publishable-key="pk_live_51PbYkuH8Cx0ytOxI1fONmw99iH45LrEudFKTuHuW9QAL1SIuBsGVlx9z6pCyaiV7f5i55OGyQUTQQUPvk20WF4WR00cW2aDW3Z">
-  </stripe-pricing-table>
+  <div class="plans">
+    <div class="plan">
+      <h3>Dashello Free</h3>
+      <div class="plan-price">$0 <span>USD a month</span></div>
+      <a class="plan-btn" href="https://buy.stripe.com/eVq00j6bV6Sc9gfeGB6wE00">Start free</a>
+      <ul>
+        <li>Setup your dashboard</li>
+        <li>Understand your data</li>
+        <li>Connect 3 apps</li>
+        <li>No card required</li>
+      </ul>
+    </div>
+    <div class="plan plan-main">
+      <h3>Dashello Pro</h3>
+      <div class="plan-price">$99 <span>USD a month</span></div>
+      <a class="plan-btn" href="https://buy.stripe.com/cNidR9gQz90k8cb8id6wE01">Get Pro</a>
+      <ul>
+        <li>Setup faster with templates</li>
+        <li>Connect all your apps</li>
+        <li>Make better and faster decisions</li>
+        <li>Optional AI Insights</li>
+        <li>Up to 3 separate dashboards</li>
+      </ul>
+    </div>
+  </div>
 </section>
 <!-- END: PRICING TABLE -->
 
